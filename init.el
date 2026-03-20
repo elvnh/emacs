@@ -64,7 +64,7 @@
 (setopt
  indent-tabs-mode nil
  tab-width 4
- fill-column 100
+ fill-column 100 ;; TODO: make this lower when in prog-mode
  c-default-style "elvnh")
 
 ;; packages
@@ -194,17 +194,31 @@
 (use-package repeat
   :ensure nil
   :config
+  (repeat-mode)
+
   ;; https://karthinks.com/software/it-bears-repeating/
-  (defun keh/add-repeat-mode-support-to-keymap (keymap)
+  (defun keh/add-repeat-support-to-keymap (keymap)
     "Add `repeat-mode' support to a KEYMAP."
     (map-keymap
      (lambda (_key cmd)
        (when (symbolp cmd)
          (put cmd 'repeat-map keymap)))
-     (symbol-value keymap))))
+     (symbol-value keymap)))
 
+  (defun keh/add-repeat-support-for-cmd (keymap &rest cmds)
+    "Add `repeat-mode' support for commands."
+    (mapcar
+     (lambda (cmd)
+       (put cmd 'repeat-map keymap))
+     cmds)))
+
+;; TODO: remove mc prompting for confirmation when doing some commands while
+;; multiple cursors are active
 (use-package multiple-cursors
   :after repeat
+  :custom
+  (mc/list-file (make-temp-file "multiple-cursors-"))
+
   :config
   (bind-keys
    :map global-map
@@ -215,7 +229,9 @@
    ("e" . mc/edit-ends-of-lines)
    ("n" . mc/mark-next-like-this-word)
    ("p" . mc/mark-previous-like-this-word))
-  (keh/add-repeat-mode-support-to-keymap 'multiple-cursors-prefix-map))
+
+  (keh/add-repeat-support-for-cmd 'multiple-cursors-prefix-map 'mc/mark-next-like-this-word)
+  (keh/add-repeat-support-for-cmd 'multiple-cursors-prefix-map 'mc/mark-previous-like-this-word))
 
 (use-package undo-fu
   :bind
@@ -247,7 +263,7 @@
   :init
   (ws-butler-global-mode)
   :custom
-  ws-butler-keep-whitespace-before-point nil)
+  (ws-butler-keep-whitespace-before-point nil))
 
 ;; custom packages
 ;; NOTE: ':demand t' seems to be necessary to always load docstrings?
