@@ -1,0 +1,62 @@
+ ;;; helpers.el --- Non-interactive helper functions  -*- lexical-binding: t -*-
+
+(defun keh/regex-full-match-p (pattern str)
+  "Returns t if the entire string STR matches PATTERN."
+  (and (string-match pattern str)
+       (string= str (match-string 0 str))))
+
+(defun keh/get-line-as-string (&optional line-number)
+  "Get the line at LINE-NUMBER as a string.
+If LINE-NUMBER is nil, it defaults to the current line."
+  (save-mark-and-excursion
+    (or line-number (setq line-number (line-number-at-pos)))
+    (goto-line line-number)
+    (buffer-substring-no-properties
+     (line-beginning-position)
+     (line-end-position))))
+
+(defun keh/empty-line-p (&optional line-number)
+  "Returns t if the line at LINE-NUMBER is empty.
+If no argument is provided, LINE-NUMBER defaults to the current line."
+  (or line-number (setq line-number (line-number-at-pos)))
+  (let ((line (keh/get-line-as-string line-number)))
+    (keh/regex-full-match-p "[[:blank:]]*" line)))
+
+(defun keh/first-non-ws-in-line (&optional line-number)
+  "Returns the position of first non-whitespace character in LINE-NUMBER.
+If LINE-NUMBER is nil it defaults to the current line number."
+  (save-mark-and-excursion
+    (or line-number (setq line-number (line-number-at-pos)))
+    (goto-line line-number)
+    (back-to-indentation)
+    (point)))
+
+(defun keh/last-non-ws-in-line (&optional line-number)
+  "Returns the position of last non-whitespace character in LINE-NUMBER.
+If LINE-NUMBER is nil it defaults to the current line number."
+  (save-mark-and-excursion
+    (or line-number (setq line-number (line-number-at-pos)))
+    (goto-line line-number)
+    (end-of-line)
+    (keh/skip-ws-backward)
+    (point)))
+
+(defun keh/inside-line-p (&optional pos)
+  "Returns t if POS is not at either end of a line.
+The end of a line is defined as either the position of the first or last
+non-whitespace character in the line.
+
+If no argument is provided, POS defaults to the current point."
+  (or pos (setq pos (point)))
+  (let ((line (line-number-at-pos)))
+    (not (or
+          (= (point) (keh/first-non-ws-in-line line))
+          (= (point) (keh/last-non-ws-in-line line))))))
+
+(defun keh/column-number-at (pos)
+  "Get the column number at POS."
+  (save-mark-and-excursion
+    (goto-char pos)
+    (current-column)))
+
+(provide 'helpers)

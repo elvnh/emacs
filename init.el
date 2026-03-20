@@ -1,0 +1,284 @@
+;;; -*- lexical-binding: t -*-
+
+(setq custom-file (make-temp-file "emacs-custom-"))
+(add-to-list 'load-path "~/.emacs.d/my-lisp/")
+
+;; use-package and packaging setup
+(setq package-archives
+      '(("melpa" . "https://melpa.org/packages/")
+        '("melpa-stable" . "https://stable.melpa.org/packages/")
+        ("gnu" . "https://elpa.gnu.org/packages/")))
+
+(package-initialize)
+(unless package-archive-contents (package-refresh-contents))
+
+(require 'use-package)
+
+(use-package use-package-ensure
+  :ensure nil
+  :after use-package
+  :custom
+  (use-package-always-ensure t)
+  (use-package-verbose t))
+
+;; enable/disable commands and bindings
+(dolist (cmd '(upcase-region
+               downcase-region))
+  (put cmd 'disabled nil))
+
+(when (display-graphic-p)
+  (put 'suspend-frame 'disabled t)
+  (keymap-global-unset "C-z" t)
+  (keymap-global-unset "C-x C-c" t))
+(keymap-global-unset "C-h h" t)
+
+;; GUI
+(setopt
+ inhibit-startup-screen t
+ menu-bar-mode nil
+ tool-bar-mode nil
+ scroll-bar-mode nil
+ line-number-mode t
+ column-number-mode t
+ ring-bell-function #'ignore
+ global-hl-line-mode t
+ global-display-line-numbers-mode t)
+
+(set-frame-font "Iosevka 12")
+(split-window-horizontally)
+(toggle-frame-maximized)
+(load-theme 'wombat t)
+
+;; general
+(setopt
+ enable-recursive-minibuffers t
+ read-extended-command-predicate #'command-completion-default-include-p
+ minibuffer-prompt-properties '(read-only t cursor-intangible t face minibuffer-prompt)
+ auto-save-file-name-transforms `((".*" ,temporary-file-directory t))
+ backup-directory-alist '(("." . "~/.emacs.d/saves/"))
+ custom-theme-directory "~/.emacs.d/themes/"
+ global-auto-revert-non-file-buffers t
+ confirm-nonexistent-file-or-buffer t)
+
+;; formatting
+(setopt
+ indent-tabs-mode nil
+ tab-width 4
+ fill-column 100
+ c-default-style "elvnh")
+
+;; packages
+(use-package org
+  :ensure nil
+
+  :config
+  (keymap-unset org-mode-map "C-j" t))
+
+(use-package auto-fill
+  :ensure nil
+  :hook
+  (org-mode text-mode latex-mode))
+
+(use-package dired
+  :ensure nil
+  :bind
+  (:map dired-mode-map
+        ("C-c r" . dired-toggle-read-only)))
+
+(use-package prog
+  :ensure nil
+  :bind
+  (:map prog-mode-map
+        ("M-h" . ff-find-other-file)
+        ("M-H" . ff-find-other-file-other-window))
+
+  :config
+  (keymap-set prog-mode-map "<remap> <fill-paragraph>" 'ignore)
+  (keymap-set c-mode-map "<remap> <c-fill-paragraph>" 'ignore))
+
+(use-package recentf
+  :ensure nil
+  :custom
+  recentf-max-menu-items 100
+  recentf-max-saved-items 100
+  :init
+  (recentf-mode t))
+
+(use-package vertico
+  :init
+  (vertico-mode))
+
+(use-package vertico-directory
+  :after vertico
+  :ensure nil
+  :bind (:map vertico-map
+              ("RET" . vertico-directory-enter)
+              ("M-DEL" . vertico-directory-delete-word)))
+
+(use-package savehist
+  :init
+  (savehist-mode))
+
+(use-package orderless
+  :custom
+  (completion-styles '(orderless basic))
+  (completion-category-overrides '((file (styles partial-completion))))
+  (completion-category-defaults nil)
+  (completion-pcm-leading-wildcard t)
+
+  :config
+  (defun keh/orderless-match-prefix ()
+    (interactive)
+    (setq-local orderless-matching-styles '(orderless-literal-prefix)
+                orderless-style-dispatchers nil)
+    (consult--vertico-refresh))
+
+  (define-key minibuffer-local-map (kbd "C-l")
+              #'keh/orderless-match-prefix))
+
+(use-package consult
+  :bind
+  ("M-g" . consult-goto-line)
+  ("C-x C-r" . consult-recent-file)
+  ("C-s" . consult-line)
+  ("M-y" . consult-yank-from-kill-ring)
+
+  :config
+  (consult-customize
+   consult-buffer :preview-key "M-."
+   consult-recent-file :preview-key "M-."))
+
+(use-package marginalia
+  :bind
+  (:map minibuffer-local-map
+        ("M-A" . marginalia-cycle))
+  :init
+  (marginalia-mode))
+
+(use-package corfu
+  :custom
+  (corfu-auto t)
+
+  :init
+  (global-corfu-mode))
+
+(use-package magit)
+
+(use-package eglot
+  :ensure nil
+
+  :config
+  (add-to-list 'eglot-server-programs ''((c++-mode c-mode) "clangd"))
+  (add-hook 'eglot-managed-mode-hook
+            (lambda ()
+              (eglot-inlay-hints-mode -1)
+              (setq-local eldoc-echo-area-use-multiline-p nil))))
+
+(use-package slime
+  :custom
+  (inferior-lisp-program "sbcl")
+
+  :bind
+  (:map slime-mode-indirect-map
+        ("C-c f" . slime-compile-defun))
+
+  :config
+  (keymap-unset slime-mode-indirect-map "M-p" t)
+  (keymap-unset slime-mode-indirect-map "M-n" t))
+
+(use-package move-text
+  :bind
+  ("M-C-p" . move-text-up)
+  ("M-C-n" . move-text-down))
+
+(use-package undo-fu
+  :bind
+  ("M-r" . undo-fu-only-redo))
+
+(use-package clean-kill-ring
+  :config
+  (clean-kill-ring-mode))
+
+(use-package rainbow-mode)
+
+(use-package hl-todo
+  :init
+  (global-hl-todo-mode)
+  :custom
+  (hl-todo-keyword-faces '(("TODO" . "#FF0000")
+                           ("NOTE" . "#00FF00"))))
+
+(use-package project
+  :ensure nil
+  :after compile-project
+  :bind (:map project-prefix-map
+              ("c" . keh/compile-project)))
+
+(use-package ansi-color
+  :hook (compilation-filter . ansi-color-compilation-filter))
+
+(use-package ws-butler
+  :init
+  (ws-butler-global-mode)
+  :custom
+  ws-butler-keep-whitespace-before-point nil)
+
+;; custom packages
+;; NOTE: ':demand t' seems to be necessary to always load docstrings?
+(use-package elvnh-c-style
+  :demand t
+  :ensure nil)
+
+(use-package utils
+  :demand t
+  :ensure nil)
+
+(use-package text-utils
+  :demand t
+  :ensure nil
+  :bind
+  ("M-C-d" . keh/duplicate-line)
+  ("C-o" . keh/insert-newline-above)
+  ("C-M-o" . keh/insert-newline-above-and-stay)
+  ("C-j" . keh/insert-newline-below)
+  ("C-M-j" . keh/insert-newline-below-and-stay)
+  ("C-S-q" . keh/mark-word-backward)
+  ("M-w" . keh/copy-region-or-line)
+  ("C-w" . keh/kill-region-or-line))
+
+(use-package prog-utils
+  :demand t
+  :ensure nil
+  :bind (:map prog-mode-map
+              ("C-c C-c" . keh/toggle-comment))
+  :config
+  (keymap-set prog-mode-map "<remap> <comment-region>" 'keh/toggle-comment))
+
+(use-package smart-deletion
+  :demand t
+  :ensure nil
+  ;; TODO: create a prefix map
+  :bind
+  ("C-c DEL" . keh/hungry-delete-backward)
+  ("C-c d" . keh/hungry-delete-forward)
+  ("C-c e" . keh/just-one-empty-line)
+  ("C-c E" . keh/delete-empty-lines))
+
+(use-package compile-project
+  :demand t
+  :ensure nil)
+
+;; keybindings
+(bind-keys
+ ("M-u" . undo)
+ ("C-x k" . kill-this-buffer)
+ ("C-x f" . find-file-other-window)
+ ("C-M-f" . keh/same-file-other-window)
+ ("M-o" . other-window)
+ ("C-x C-p" . previous-buffer)
+ ("C-x C-n" . next-buffer)
+ ("C-x j" . mark-paragraph)
+ ("M-p" . backward-paragraph)
+ ("M-n" . forward-paragraph)
+ ("C-q" . mark-word)
+ ("C-c c" . recompile))
