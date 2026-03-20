@@ -191,6 +191,32 @@
   ("M-C-p" . move-text-up)
   ("M-C-n" . move-text-down))
 
+(use-package repeat
+  :ensure nil
+  :config
+  ;; https://karthinks.com/software/it-bears-repeating/
+  (defun keh/add-repeat-mode-support-to-keymap (keymap)
+    "Add `repeat-mode' support to a KEYMAP."
+    (map-keymap
+     (lambda (_key cmd)
+       (when (symbolp cmd)
+         (put cmd 'repeat-map keymap)))
+     (symbol-value keymap))))
+
+(use-package multiple-cursors
+  :after repeat
+  :config
+  (bind-keys
+   :map global-map
+   :prefix-map multiple-cursors-prefix-map
+   :prefix "C-c m"
+   ("l" . mc/edit-lines)
+   ("a" . mc/edit-beginnings-of-lines)
+   ("e" . mc/edit-ends-of-lines)
+   ("n" . mc/mark-next-like-this-word)
+   ("p" . mc/mark-previous-like-this-word))
+  (keh/add-repeat-mode-support-to-keymap 'multiple-cursors-prefix-map))
+
 (use-package undo-fu
   :bind
   ("M-r" . undo-fu-only-redo))

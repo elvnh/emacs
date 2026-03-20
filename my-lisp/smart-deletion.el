@@ -78,9 +78,9 @@ Returns the number of the empty line that was left."
   "Removes all empty lines before and after point."
   (interactive)
   (save-mark-and-excursion
-    (let ((empty-line-pos (keh/just-one-empty-line)))
-      (when empty-line-pos
-        (goto-line empty-line-pos)
+    (let ((empty-line (keh/just-one-empty-line)))
+      (when empty-line
+        (goto-line empty-line)
         (kill-line)))))
 
 (provide 'smart-deletion)
