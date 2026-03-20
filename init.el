@@ -51,6 +51,7 @@
 
 ;; general
 (setopt
+ delete-selection-mode t
  enable-recursive-minibuffers t
  read-extended-command-predicate #'command-completion-default-include-p
  minibuffer-prompt-properties '(read-only t cursor-intangible t face minibuffer-prompt)
@@ -228,10 +229,18 @@
    ("a" . mc/edit-beginnings-of-lines)
    ("e" . mc/edit-ends-of-lines)
    ("n" . mc/mark-next-like-this-word)
-   ("p" . mc/mark-previous-like-this-word))
+   ("N" . mc/unmark-next-like-this)
+   ("p" . mc/mark-previous-like-this-word)
+   ("P" . mc/unmark-previous-like-this)
+   ("s" . mc/skip-to-next-like-this)
+   ("S" . mc/skip-to-previous-like-this))
 
   (keh/add-repeat-support-for-cmd 'multiple-cursors-prefix-map 'mc/mark-next-like-this-word)
-  (keh/add-repeat-support-for-cmd 'multiple-cursors-prefix-map 'mc/mark-previous-like-this-word))
+  (keh/add-repeat-support-for-cmd 'multiple-cursors-prefix-map 'mc/unmark-next-like-this)
+  (keh/add-repeat-support-for-cmd 'multiple-cursors-prefix-map 'mc/mark-previous-like-this-word)
+  (keh/add-repeat-support-for-cmd 'multiple-cursors-prefix-map 'mc/unmark-previous-like-this)
+  (keh/add-repeat-support-for-cmd 'multiple-cursors-prefix-map 'mc/skip-to-next-like-this)
+  (keh/add-repeat-support-for-cmd 'multiple-cursors-prefix-map 'mc/skip-to-previous-like-this))
 
 (use-package undo-fu
   :bind
