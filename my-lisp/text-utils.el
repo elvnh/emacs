@@ -53,7 +53,7 @@ If region is active, kill it. Otherwise, kill the current line."
   (interactive)
   (cond
    ((bound-and-true-p rectangle-mark-mode)
-    (apply #'kill-rectangle (keh/minmax (mark) (point))))
+    (kill-rectangle (region-beginning) (region-end)))
    ((region-active-p)
     (kill-region (mark) (point)))
    (t
@@ -78,4 +78,18 @@ If region is active, kill it. Otherwise, kill the current line."
       (forward-word)
       (copy-region-as-kill begin (point)))))
 
+;; TODO: handle rectangles properly
+(defun keh/insert-quotes-dwim ()
+  (interactive)
+  (cond
+   ((region-active-p)
+    (goto-char (point))
+    (insert-char ?\")
+    (goto-char (mark))
+    (insert-char ?\")
+    )
+   (t
+    (insert-char ?\")
+    (insert-char ?\")
+    (backward-char))))
 (provide 'text-utils)
