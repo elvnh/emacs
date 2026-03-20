@@ -39,19 +39,27 @@ If region is active, do nothing."
   "Copy the current region or line.
 If region is active, copy it. Otherwise, copy the current line."
   (interactive)
-  (if (region-active-p)
-      (copy-region-as-kill (mark) (point))
-    (copy-region-as-kill (line-beginning-position) (line-end-position))))
+  (cond
+   ((bound-and-true-p rectangle-mark-mode)
+    (apply #'copy-rectangle-as-kill (keh/minmax (mark) (point))))
+   ((region-active-p)
+    (copy-region-as-kill (mark) (point)))
+   (t
+    (copy-region-as-kill (line-beginning-position) (line-end-position)))))
 
 (defun keh/kill-region-or-line ()
   "Kill the current region or line.
 If region is active, kill it. Otherwise, kill the current line."
   (interactive)
-  (if (region-active-p)
-      (kill-region (mark) (point))
+  (cond
+   ((bound-and-true-p rectangle-mark-mode)
+    (apply #'kill-rectangle (keh/minmax (mark) (point))))
+   ((region-active-p)
+    (kill-region (mark) (point)))
+   (t
     (let ((col (current-column)))
-      (kill-whole-line)
-      (move-to-column col))))
+     (kill-whole-line)
+     (move-to-column col)))))
 
 (defun keh/mark-word-backward ()
   "Move beginning of region one word backwards."
@@ -62,5 +70,12 @@ If region is active, kill it. Otherwise, kill the current line."
         (backward-word)
         (exchange-point-and-mark))
     (mark-word -1)))
+
+(defun keh/copy-word ()
+  (interactive)
+  (save-mark-and-excursion
+    (let ((begin (point)))
+      (forward-word)
+      (copy-region-as-kill begin (point)))))
 
 (provide 'text-utils)

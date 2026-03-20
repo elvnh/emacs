@@ -57,7 +57,7 @@
  minibuffer-prompt-properties '(read-only t cursor-intangible t face minibuffer-prompt)
  auto-save-file-name-transforms `((".*" ,temporary-file-directory t))
  backup-directory-alist '(("." . "~/.emacs.d/saves/"))
- custom-theme-directory "~/.emacs.d/themes/"
+ custom-theme-directory "~/.emacs.d/my-lisp/themes/"
  global-auto-revert-non-file-buffers t
  confirm-nonexistent-file-or-buffer t)
 
@@ -295,7 +295,9 @@
   ("C-M-j" . keh/insert-newline-below-and-stay)
   ("C-S-q" . keh/mark-word-backward)
   ("M-w" . keh/copy-region-or-line)
-  ("C-w" . keh/kill-region-or-line))
+  ("C-w" . keh/kill-region-or-line)
+  ("C-c w" . keh/copy-word))
+
 
 (use-package prog-utils
   :demand t

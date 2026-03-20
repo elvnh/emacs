@@ -9,10 +9,15 @@
                       (mapcar #'symbol-name (custom-available-themes))))))
   (dolist (other custom-enabled-themes)
     (disable-theme other))
-  (load-theme theme))
+  (load-theme theme t))
 
 (defun keh/same-file-other-window ()
   (interactive)
   (find-file-other-window (buffer-file-name)))
+
+(defun keh/minmax (a b)
+  (if (< a b)
+      (list a  b)
+    (list b a)))
 
 (provide 'utils)
