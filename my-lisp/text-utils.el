@@ -73,7 +73,8 @@ If region is active, kill it. Otherwise, kill the current line."
 
 (defun keh/copy-word-at-point ()
   (interactive)
-  (kill-new (word-at-point)))
+  (if-let ((word (word-at-point)))
+      (kill-new word)))
 
 (defun keh/insert-single-parenthesis ()
   (interactive)
