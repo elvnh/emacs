@@ -71,11 +71,8 @@ If region is active, kill it. Otherwise, kill the current line."
         (exchange-point-and-mark))
     (mark-word -1)))
 
-(defun keh/copy-word ()
+(defun keh/copy-word-at-point ()
   (interactive)
-  (save-mark-and-excursion
-    (let ((begin (point)))
-      (forward-word)
-      (copy-region-as-kill begin (point)))))
+  (kill-new (word-at-point)))
 
 (provide 'text-utils)
