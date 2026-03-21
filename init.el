@@ -199,6 +199,10 @@
   (keymap-unset slime-mode-indirect-map "M-p" t)
   (keymap-unset slime-mode-indirect-map "M-n" t))
 
+(use-package yasnippet
+  :init
+  (yas-global-mode 1))
+
 (use-package move-text
   :bind
   ("M-C-p" . move-text-up)
