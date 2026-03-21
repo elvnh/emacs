@@ -15,9 +15,4 @@
   (interactive)
   (find-file-other-window (buffer-file-name)))
 
-(defun keh/minmax (a b)
-  (if (< a b)
-      (list a  b)
-    (list b a)))
-
 (provide 'utils)

@@ -75,4 +75,12 @@ If region is active, kill it. Otherwise, kill the current line."
   (interactive)
   (kill-new (word-at-point)))
 
+(defun keh/insert-single-parenthesis ()
+  (interactive)
+  (insert-char ?()))
+
+(defun keh/insert-single-quote ()
+  (interactive)
+  (insert-char ?\"))
+
 (provide 'text-utils)

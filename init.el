@@ -65,8 +65,7 @@
 (setopt
  indent-tabs-mode nil
  tab-width 4
- fill-column 100 ;; TODO: make this lower when in prog-mode
- c-default-style "elvnh")
+ fill-column 100 ;; TODO: make this lower when in prog-mode)
 
 ;; packages
 (use-package org
@@ -82,6 +81,9 @@
 
 (use-package cc-mode
   :ensure nil
+
+  :custom
+  (c-default-style "elvnh")
 
   :hook
   ((c-mode c++-mode) . c-toggle-auto-newline))
@@ -312,7 +314,9 @@
   ("C-S-q" . keh/mark-word-backward)
   ("M-w" . keh/copy-region-or-line)
   ("C-w" . keh/kill-region-or-line)
-  ("C-c w" . keh/copy-word-at-point))
+  ("C-c w" . keh/copy-word-at-point)
+  ("M-(" . keh/insert-single-parenthesis)
+  ("M-\"" . keh/insert-single-quote))
 
 (use-package prog-utils
   :demand t

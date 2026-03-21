@@ -59,4 +59,9 @@ If no argument is provided, POS defaults to the current point."
     (goto-char pos)
     (current-column)))
 
+(defun keh/minmax (a b)
+  (if (< a b)
+      (list a  b)
+    (list b a)))
+
 (provide 'helpers)
