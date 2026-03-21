@@ -11,7 +11,8 @@
   :lighter " devtheme "
   (unless (and keh/devtheme-mode
                (keh/devtheme--start))
-    (setq-local keh/devtheme-mode nil)))
+    (setq keh/devtheme-mode nil)
+    (error "File '%s' does not define a theme." (buffer-file-name))))
 
 (defun keh/devtheme--theme-name-from-filename (filename)
   (car (string-split (file-name-base filename) "[-]")))
@@ -24,6 +25,7 @@
          (theme (intern name)))
     (when (custom-theme-p theme)
       (setq-local keh/devtheme--theme-symbol theme)
+      (keh/devtheme--save-hook) ;; Load theme when first activating mode
       (add-hook 'after-save-hook #'keh/devtheme--save-hook 0 t))))
 
 (defun keh/devtheme--stop()

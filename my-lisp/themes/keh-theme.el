@@ -16,6 +16,7 @@
     ;; Specify the color palette, color columns correspond to each of the classes above.
     (bg-main "#23272a")
     (bg-border "#49545e")
+    ;; TODO: cursor
 
     ;; TODO: rename these to something with highlights
     (bg-shadow-subtle "#2c3134")
@@ -41,6 +42,7 @@
 
     ;;(fg-accent-magenta "#7c67ab")
 
+    ;; TODO: this should stick out a bit more
     (fg-accent-bright "#c2eeec")
 
     ;; TODO: define good ansi colors
@@ -140,14 +142,6 @@
    (ansi-color-bright-yellow (:foreground fg-green))
    (ansi-color-magenta (:foreground fg-magenta))
    (ansi-color-bright-magenta (:foreground fg-magenta))
-
-
-
-
-
-
-
-
 
    ;;(button (:underline t :weight 'bold :foreground example-yellow))
    ;;(error  (:foreground example-red))
