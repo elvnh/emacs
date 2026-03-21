@@ -342,6 +342,11 @@
   :demand t
   :ensure nil)
 
+(use-package devtheme
+  :demand t
+  :ensure nil)
+
+
 ;; keybindings
 (bind-keys
  ("M-u" . undo)

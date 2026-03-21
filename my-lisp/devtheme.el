@@ -30,3 +30,5 @@
 
 (defun keh/devtheme--stop()
   (remove-hook 'after-save-hook #'keh/devtheme--save-hook t))
+
+(provide 'devtheme)
