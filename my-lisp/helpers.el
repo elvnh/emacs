@@ -49,9 +49,9 @@ non-whitespace character in the line.
 If no argument is provided, POS defaults to the current point."
   (or pos (setq pos (point)))
   (let ((line (line-number-at-pos)))
-    (not (or
-          (= (point) (keh/first-non-ws-in-line line))
-          (= (point) (keh/last-non-ws-in-line line))))))
+    (and
+     (> (point) (keh/first-non-ws-in-line line))
+     (< (point) (keh/last-non-ws-in-line line)))))
 
 (defun keh/column-number-at (pos)
   "Get the column number at POS."
