@@ -78,7 +78,7 @@ If region is active, kill it. Otherwise, kill the current line."
 
 (defun keh/insert-single-parenthesis ()
   (interactive)
-  (insert-char ?()))
+  (insert-char ?())
 
 (defun keh/insert-single-quote ()
   (interactive)

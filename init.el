@@ -65,7 +65,8 @@
 (setopt
  indent-tabs-mode nil
  tab-width 4
- fill-column 100 ;; TODO: make this lower when in prog-mode)
+ fill-column 100 ;; TODO: make this lower when in prog-mode
+ )
 
 ;; packages
 (use-package org
@@ -305,6 +306,7 @@
 (use-package text-utils
   :demand t
   :ensure nil
+
   :bind
   ("M-C-d" . keh/duplicate-line)
   ("C-o" . keh/insert-newline-above)
