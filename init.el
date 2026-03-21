@@ -80,6 +80,11 @@
   :hook
   (org-mode text-mode latex-mode))
 
+(use-package electric-pair
+  :ensure nil
+  :hook
+  (text-mode prog-mode))
+
 (use-package dired
   :ensure nil
   :bind
@@ -296,8 +301,7 @@
   ("C-S-q" . keh/mark-word-backward)
   ("M-w" . keh/copy-region-or-line)
   ("C-w" . keh/kill-region-or-line)
-  ("C-c w" . keh/copy-word))
-
+  ("C-c w" . keh/copy-word-at-point))
 
 (use-package prog-utils
   :demand t
@@ -334,4 +338,6 @@
  ("M-p" . backward-paragraph)
  ("M-n" . forward-paragraph)
  ("C-q" . mark-word)
- ("C-c c" . recompile))
+ ("C-c c" . recompile)
+ ("C-c n" . next-error)
+ ("C-c p" . previous-error))

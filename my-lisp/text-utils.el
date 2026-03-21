@@ -78,18 +78,4 @@ If region is active, kill it. Otherwise, kill the current line."
       (forward-word)
       (copy-region-as-kill begin (point)))))
 
-;; TODO: handle rectangles properly
-(defun keh/insert-quotes-dwim ()
-  (interactive)
-  (cond
-   ((region-active-p)
-    (goto-char (point))
-    (insert-char ?\")
-    (goto-char (mark))
-    (insert-char ?\")
-    )
-   (t
-    (insert-char ?\")
-    (insert-char ?\")
-    (backward-char))))
 (provide 'text-utils)
