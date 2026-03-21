@@ -1,6 +1,15 @@
 (c-add-style "elvnh"
              '("linux"
                (c-basic-offset . 4)     ; Guessed value
+               (c-hanging-braces-alist
+                (class-open after)
+                (brace-list-open)
+                (brace-entry-open)
+                (substatement-open after)
+                (block-close . c-snug-do-while)
+                (arglist-cont-nonempty))
+               (c-hanging-semi&comma-criteria
+                (lambda () 'stop))
                (c-offsets-alist
                 (block-close . 0)       ; Guessed value
                 (defun-block-intro . +) ; Guessed value

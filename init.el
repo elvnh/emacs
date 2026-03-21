@@ -80,6 +80,12 @@
   :hook
   (org-mode text-mode latex-mode))
 
+(use-package cc-mode
+  :ensure nil
+
+  :hook
+  ((c-mode c++-mode) . c-toggle-auto-newline))
+
 (use-package electric-pair
   :ensure nil
   :hook
@@ -110,6 +116,11 @@
   :init
   (recentf-mode t))
 
+(use-package savehist
+  :ensure nil
+  :init
+  (savehist-mode))
+
 (use-package vertico
   :init
   (vertico-mode))
@@ -120,10 +131,6 @@
   :bind (:map vertico-map
               ("RET" . vertico-directory-enter)
               ("M-DEL" . vertico-directory-delete-word)))
-
-(use-package savehist
-  :init
-  (savehist-mode))
 
 (use-package orderless
   :custom
