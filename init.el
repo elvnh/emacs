@@ -274,9 +274,13 @@
 (use-package hl-todo
   :init
   (global-hl-todo-mode)
-  :custom
-  (hl-todo-keyword-faces '(("TODO" . "#FF0000")
-                           ("NOTE" . "#00FF00"))))
+
+  :config
+  (defun keh/hl-todo-use-face-color-for-keyword (kw face)
+    (setcdr (assoc kw hl-todo-keyword-faces) (face-attribute face :foreground)))
+
+  (keh/hl-todo-use-face-color-for-keyword "TODO" 'ansi-color-bright-red)
+  (keh/hl-todo-use-face-color-for-keyword "NOTE" 'ansi-color-bright-green))
 
 (use-package project
   :ensure nil
