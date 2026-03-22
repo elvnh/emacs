@@ -32,6 +32,7 @@
     (bg-highlight-very-intense "#53636f") ;; selected region
     (bg-highlight-green "#3e7854")
     (bg-highlight-red "#783e3e")
+    (bg-highlight-cyan "#597b95")
 
     (fg-main "#c4dac5") ;; TODO: this still sticks out a bit too much
     (fg-neutral "#84a1b7")
@@ -69,11 +70,14 @@
 
   (
    (default (:background bg-main :foreground fg-main))
-   ;;(cursor (:background ))
+   (cursor (:background bg-highlight-cyan))
    (hl-line (:background bg-highlight-subtle))
    (region (:background bg-highlight-intense))
+   (fringe (:background bg-highlight-very-subtle))
+   (vertical-border (:foreground bg-highlight-very-intense))
 
    (mode-line (:background bg-highlight-subtle :foreground fg-main))
+   (mode-line-buffer-id (:foreground fg-gray))
    (mode-line-active (:background bg-highlight-intense :foreground fg-main))
    (mode-line-inactive (:background bg-highlight-subtle :foreground fg-neutral))
 
