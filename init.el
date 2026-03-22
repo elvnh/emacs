@@ -91,8 +91,20 @@
 
 (use-package electric-pair
   :ensure nil
+
+  :preface
+  ;; TODO: multiple inhibited chars
+  (defun keh/make-electric-pair-inhibit-predicate (char-to-skip)
+    (lambda (inserted-char)
+      (char-equal char-to-skip inserted-char)))
+
+  (defun keh/make-electric-pair-inhibit-hook (char-to-skip)
+    (setq-local electric-pair-inhibit-predicate
+                (keh/make-electric-pair-inhibit-predicate char-to-skip)))
+
   :hook
-  (text-mode prog-mode))
+  ((org-mode) . (lambda () (keh/make-electric-pair-inhibit-hook ?<)))
+  ((text-mode prog-mode) . electric-pair-local-mode))
 
 (use-package dired
   :ensure nil
@@ -279,6 +291,7 @@
   (defun keh/hl-todo-use-face-color-for-keyword (kw face)
     (setcdr (assoc kw hl-todo-keyword-faces) (face-attribute face :foreground)))
 
+  ;; TODO: make the face used vary per theme?
   (keh/hl-todo-use-face-color-for-keyword "TODO" 'ansi-color-bright-red)
   (keh/hl-todo-use-face-color-for-keyword "NOTE" 'ansi-color-bright-green))
 
