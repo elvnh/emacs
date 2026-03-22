@@ -14,57 +14,51 @@
 ;; #a3dad7
 
 (autothemer-deftheme keh "Custom theme"
-
-  ;; Specify the color classes used by the theme
   ((((class color) (min-colors #xFFFFFF)))
 
-    ;; Specify the color palette, color columns correspond to each of the classes above.
-    (bg-main "#23272a")
-    (bg-border "#49545e")
+   ;; PALETTE
+   (bg-main "#23272a")
+   (bg-border "#49545e")
+   (bg-highlight-very-subtle "#2c3134")
+   (bg-highlight-subtle "#2b353b")
+   (bg-highlight-intense "#333e46")
+   (bg-highlight-very-intense "#53636f")
+   (bg-highlight-green "#3e7854")
+   (bg-highlight-red "#783e3e")
+   (bg-highlight-cyan "#597b95")
 
-    ;; TODO: cursor
-    ;; TODO: make note and todo highlights depend on theme
-    ;; TODO: more intense highlight on selected region
-    ;; TODO: rename these to something with highlights
-    (bg-highlight-very-subtle "#2c3134")
-    (bg-highlight-subtle "#2b353b") ;; hl line
-    (bg-highlight-intense "#333e46")
-    (bg-highlight-very-intense "#53636f") ;; selected region
-    (bg-highlight-green "#3e7854")
-    (bg-highlight-red "#783e3e")
-    (bg-highlight-cyan "#597b95")
+   (fg-main "#c4dac5") ;; TODO: this still sticks out a bit too much
+   (fg-neutral "#84a1b7")
 
-    (fg-main "#c4dac5") ;; TODO: this still sticks out a bit too much
-    (fg-neutral "#84a1b7")
+   ;; TODO: make type colors a bit more muted
+   (fg-accent-blue-1 "#76d2d7")
+   (fg-accent-blue-2 "#9bd0cd")
+   (fg-accent-blue-3 "#6fb2d0")
+   (fg-accent-bright "#c2eeec")
+   (fg-accent-green "#8cd9a5")
 
-    ;; TODO: make type colors a bit more muted
-    (fg-accent-blue-1 "#76d2d7")
-    (fg-accent-blue-2 "#9bd0cd")
-    (fg-accent-blue-3 "#6fb2d0")
-    (fg-accent-bright "#c2eeec")
-    (fg-accent-green "#8cd9a5")
+   ;; TODO: make green and magenta higher contrast
+   (fg-red "#d23a3a")
+   (fg-red-bright "#d24747") ;; TODO: make this a bit more saturated
+   (fg-blue "#4367d0")
+   (fg-blue-bright "#7d9df9")
+   (fg-gray "#b5d0ce")
+   (fg-green "#5aa673")
+   (fg-green-bright "#47d270")
+   (fg-cyan "#acdad8")
+   (fg-cyan-bright "#8cf2ee")
+   (fg-yellow "#e7d373")
+   (fg-yellow-bright "#ece37a")
+   (fg-magenta "#8d6daf")
+   (fg-magenta-bright "#de8aff")
+   (fg-black "#131317")
+   (fg-black-bright "#262630")
 
-    ;; TODO: make green and magenta higher contrast
-    (fg-red "#c51d1d")
-    (fg-red-bright "#e95555")
-    (fg-blue "#4367d0")
-    (fg-blue-bright "#7d9df9")
-    (fg-gray "#b5d0ce")
-    (fg-green "#5aa673")
-    (fg-green-bright "#8cd9a5")
-    (fg-cyan "#acdad8")
-    (fg-cyan-bright "#8cf2ee")
-    (fg-yellow "#fbe164")
-    (fg-yellow-bright "#ece37a")
-    (fg-magenta "#8d6daf")
-    (fg-magenta-bright "#de8aff")
-    (fg-black "#131317")
-    (fg-black-bright "#262630")
+   (fg-info fg-cyan-bright)
+   (fg-error fg-red) ;; TODO: this is a bit too dark
+   (fg-warning fg-yellow)
 
-    (fg-info fg-cyan-bright)
-    (fg-error fg-red)
-    (fg-warning fg-yellow)
-    )
+   )
 
   ;; :slant 'italic
 
@@ -77,13 +71,13 @@
    (vertical-border (:foreground bg-highlight-very-intense))
 
    (mode-line (:background bg-highlight-subtle :foreground fg-main))
-   (mode-line-buffer-id (:foreground fg-gray))
+   (mode-line-buffer-id (:foreground fg-gray :weight 'bold))
    (mode-line-active (:background bg-highlight-intense :foreground fg-main))
    (mode-line-inactive (:background bg-highlight-subtle :foreground fg-neutral))
 
    (minibuffer-prompt (:foreground fg-accent-blue-3 :weight 'bold))
    (button (:underline t :weight 'bold :foreground fg-cyan-bright))
-   (error  (:foreground fg-red))
+   (error  (:foreground fg-red :weight 'bold))
 
    (font-lock-comment-face (:foreground fg-neutral :slant 'italic))
    (font-lock-type-face (:foreground fg-accent-blue-1))
@@ -125,6 +119,14 @@
    (compilation-column-number (:foreground fg-accent-blue-2 :weight 'bold))
    (compilation-mode-line-run (:foreground fg-accent-blue-2 :weight 'bold))
 
+   ;; vertico
+   (vertico-current (:foreground fg-cyan :background bg-highlight-subtle)) ;; TODO: make text brighter
+
+   ;; marginalia
+   (marginalia-documentation (:foreground fg-neutral :slant 'italic))
+   (marginalia-installed (:foreground fg-green :weight 'bold))
+
+   ;; hl-todo
 
 
    ;; ansi colors
