@@ -21,13 +21,15 @@
     ;; Specify the color palette, color columns correspond to each of the classes above.
     (bg-main "#23272a")
     (bg-border "#49545e")
-    ;; TODO: cursor
 
+    ;; TODO: cursor
+    ;; TODO: make note and todo highlights depend on theme
     ;; TODO: more intense highlight on selected region
     ;; TODO: rename these to something with highlights
     (bg-highlight-very-subtle "#2c3134")
     (bg-highlight-subtle "#2b353b") ;; hl line
-    (fg-highlight-intense "#333e46") ;; selected region
+    (bg-highlight-intense "#333e46")
+    (bg-highlight-very-intense "#53636f") ;; selected region
     (bg-highlight-green "#3e7854")
     (bg-highlight-red "#783e3e")
 
@@ -67,8 +69,18 @@
 
   (
    (default (:background bg-main :foreground fg-main))
+   ;;(cursor (:background ))
    (hl-line (:background bg-highlight-subtle))
-   (region (:background fg-highlight-intense))
+   (region (:background bg-highlight-intense))
+
+   (mode-line (:background bg-highlight-subtle :foreground fg-main))
+   (mode-line-active (:background bg-highlight-intense :foreground fg-main))
+   (mode-line-inactive (:background bg-highlight-subtle :foreground fg-neutral))
+
+   (minibuffer-prompt (:foreground fg-accent-blue-3 :weight 'bold))
+   (button (:underline t :weight 'bold :foreground fg-cyan-bright))
+   (error  (:foreground fg-red))
+
    (font-lock-comment-face (:foreground fg-neutral :slant 'italic))
    (font-lock-type-face (:foreground fg-accent-blue-1))
    (font-lock-variable-name-face (:foreground fg-accent-blue-2))
@@ -79,13 +91,8 @@
    (font-lock-constant-face (:foreground fg-cyan-bright))
    (font-lock-builtin-face (:foreground fg-accent-bright :weight 'light))
 
-   (mode-line (:background bg-highlight-subtle :foreground fg-main))
-   (mode-line-active (:background fg-highlight-intense :foreground fg-main))
-   (mode-line-inactive (:background bg-highlight-subtle :foreground fg-neutral))
-
-   (minibuffer-prompt (:foreground fg-accent-blue-3 :weight 'bold))
-
    ;; magit
+   ;; TODO: green and red in magit don't look very good
    (magit-section-heading (:foreground fg-accent-blue-3 :weight 'bold))
    (magit-section-highlight (:background bg-highlight-subtle :foreground fg-cyan))
 
@@ -95,11 +102,11 @@
    (magit-diff-removed-highlight (:foreground fg-main :background bg-highlight-red))
 
    (magit-diff-context (:foreground fg-main :background bg-highlight-very-subtle))
-   (magit-diff-context-highlight (:foreground fg-main :background fg-highlight-intense))
+   (magit-diff-context-highlight (:foreground fg-main :background bg-highlight-intense))
 
    (magit-diff-hunk-heading-highlight (:foreground fg-main :background bg-border :weight 'bold))
    (magit-diff-hunk-heading-selection (:foreground fg-main :background bg-border :weight 'bold))
-   (magit-diff-lines-heading (:foreground fg-main :background fg-highlight-intense :weight 'bold))
+   (magit-diff-lines-heading (:foreground fg-main :background bg-highlight-intense :weight 'bold))
    (magit-diff-lines-boundary (:foreground fg-accent-bright :background fg-accent-bright :weight 'bold))
 
    ;; compilation
@@ -142,8 +149,6 @@
    (ansi-color-magenta (:foreground fg-magenta))
    (ansi-color-bright-magenta (:foreground fg-magenta-bright))
 
-   ;;(button (:underline t :weight 'bold :foreground example-yellow))
-   (error  (:foreground fg-red))
 
      )
 
