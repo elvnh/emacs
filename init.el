@@ -2,6 +2,7 @@
 
 (setq custom-file (make-temp-file "emacs-custom-"))
 (add-to-list 'load-path "~/.emacs.d/my-lisp/")
+(setq custom-theme-directory "~/.emacs.d/my-lisp/themes")
 
 ;; use-package and packaging setup
 (setq package-archives
@@ -47,7 +48,7 @@
 (set-frame-font "Iosevka 12")
 (split-window-horizontally)
 (toggle-frame-maximized)
-(load-theme 'wombat t)
+(load-theme 'runite t)
 
 ;; general
 (setopt

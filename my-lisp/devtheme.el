@@ -8,7 +8,7 @@
   "Toggle keh/devtheme-mode."
   :global nil
   :init-value nil
-  :lighter " devtheme "
+  :lighter " devtheme"
   (when keh/devtheme-mode
       (unless (keh/devtheme--start)
         (setq keh/devtheme-mode nil)
