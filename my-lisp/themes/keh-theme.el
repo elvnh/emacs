@@ -92,7 +92,7 @@
    (font-lock-type-face (:foreground fg-accent-blue-1))
    (font-lock-variable-name-face (:foreground fg-accent-blue-2))
    (font-lock-keyword-face (:foreground fg-accent-blue-3 :weight 'bold))
-   (font-lock-function-name-face (:foreground fg-highlight-steel-blue))
+   (font-lock-function-name-face (:foreground fg-main))
    (font-lock-string-face (:foreground fg-accent-green))
    (font-lock-preprocessor-face (:foreground fg-cyan-bright))
    (font-lock-constant-face (:foreground fg-cyan-bright))
