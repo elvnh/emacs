@@ -126,11 +126,11 @@
 
    ;; compilation
    (compilation-info (:foreground fg-info :weight 'bold))
-   (compilation-error (:foreground fg-error :weight 'bold))
-   (compilation-warning (:foreground fg-warning :weight 'bold))
-   (compilation-mode-line-run (:foreground fg-info :weight 'bold))
+   (compilation-error (:foreground fg-red-bright :weight 'bold))
+   (compilation-warning (:inherit 'warning))
+   (compilation-mode-line-run (:inherit 'compilation-info))
+   (compilation-mode-line-fail (:inherit 'compilation-error))
    (compilation-mode-line-exit (:foreground fg-cyan :weight 'bold))
-   (compilation-mode-line-fail (:foreground fg-error :weight 'bold))
 
    (compilation-line-number (:foreground fg-accent-blue-3 :weight 'bold))
    (compilation-column-number (:foreground fg-accent-blue-2 :weight 'bold))
@@ -142,9 +142,6 @@
    ;; marginalia
    (marginalia-documentation (:foreground fg-neutral :slant 'italic))
    (marginalia-installed (:foreground fg-green :weight 'bold))
-
-   ;; hl-todo
-
 
    ;; ansi colors
    (ansi-color-bold (:weight 'bold))
@@ -174,17 +171,4 @@
 
 
      )
-
-    ;; Forms after the face specifications are evaluated.
-    ;; (palette vars can be used, read below for details.)
-
-    ;; (custom-theme-set-variables 'example-name
-    ;;     `(ansi-color-names-vector [,example-red
-    ;;                                ,example-green
-    ;;                                ,example-blue
-    ;;                                ,example-purple
-    ;;                                ,example-yellow
-    ;;                                ,example-orange
-    ;;                                ,example-cyan]))
-
     )
