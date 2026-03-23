@@ -82,7 +82,11 @@
 
    (minibuffer-prompt (:foreground fg-accent-blue-3 :weight 'bold))
    (button (:underline t :weight 'bold :foreground fg-cyan-bright))
+
    (error (:foreground fg-red :weight 'bold))
+   (warning (:foreground fg-yellow :weight 'bold))
+
+   (shadow (:foreground fg-neutral :slant 'italic))
 
    (font-lock-comment-face (:foreground fg-neutral :slant 'italic))
    (font-lock-type-face (:foreground fg-accent-blue-1))
