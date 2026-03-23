@@ -27,8 +27,11 @@
    (bg-highlight-red "#783e3e")
    (bg-highlight-cyan "#597b95")
 
-   (fg-main "#c4dac5") ;; TODO: this should stick out at bit more
-   (fg-neutral "#84a1b7")
+   ;; 81.6
+   ;; #bbd0bc
+   ;; original #bbd0d0
+   (fg-main "#bbd0d0") ;; TODO: this should stick out at bit more
+   (fg-neutral "#8aa8bf")
 
    ;; TODO: rename prefix to highlight instead of accent
    (fg-accent-blue-1 "#72cbd0")
