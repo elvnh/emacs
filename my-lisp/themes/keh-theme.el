@@ -43,7 +43,7 @@
 
    ;; TODO: make green and magenta higher contrast
    (fg-red "#d23a3a")
-   (fg-red-bright "#d24747") ;; TODO: make this a bit more saturated
+   (fg-red-bright "#da4a4a")
    (fg-blue "#4367d0")
    (fg-blue-bright "#7d9df9")
    (fg-gray "#b5d0ce")
