@@ -111,6 +111,16 @@
    (magit-diff-lines-heading (:foreground fg-main :background bg-highlight-intense :weight 'bold))
    (magit-diff-lines-boundary (:foreground fg-accent-bright :background fg-accent-bright :weight 'bold))
 
+   ;; org
+   (org-level-1 (:foreground fg-accent-blue-3))
+   (org-level-2 (:foreground fg-accent-blue-2))
+   (org-level-3 (:foreground fg-accent-blue-1))
+   (org-level-4 (:foreground fg-highlight-steel-blue))
+   (org-level-5 (:foreground fg-accent-bright))
+   (org-level-6 (:foreground fg-green))
+   (org-level-7 (:foreground fg-accent-green))
+   (org-level-8 (:foreground fg-green-bright))
+
    ;; compilation
    (compilation-info (:foreground fg-info :weight 'bold))
    (compilation-error (:foreground fg-red-bright :weight 'bold))
