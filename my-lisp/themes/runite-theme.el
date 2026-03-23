@@ -1,19 +1,8 @@
-;;; keh-theme.el --- Custom theme  -*- lexical-binding: t -*-
+;;; runite-theme.el --- Blue, gray and cyan theme  -*- lexical-binding: t -*-
 
 (require 'autothemer)
 
-;; #4bb2c4
-;; #f5ceb0
-;; #c4f9f6
-;; #84a1b7
-;; #dddbc4
-;; #87ceeb
-;; #60aacb
-;; #92c3c1
-;; #b0c4de
-;; #a3dad7
-
-(autothemer-deftheme keh "Custom theme"
+(autothemer-deftheme runite "Blue, gray and cyan theme"
   ((((class color) (min-colors #xFFFFFF)))
 
    ;; PALETTE
@@ -29,9 +18,6 @@
    (bg-highlight-green-dark "#2e483a")
    (bg-highlight-red-dark "#523434")
 
-   ;; 81.6
-   ;; #bbd0bc
-   ;; original #bbd0d0
    ;; TODO: fg-main and fg-gray are almost same color now
    (fg-main "#bbd0d0") ;; TODO: this should stick out at bit more
    (fg-neutral "#8aa8bf")
@@ -85,6 +71,7 @@
 
    (error (:foreground fg-red :weight 'bold))
    (warning (:foreground fg-yellow :weight 'bold))
+   (success (:foreground fg-green :weight 'bold))
 
    (shadow (:foreground fg-neutral :slant 'italic))
 
@@ -172,3 +159,5 @@
 
      )
     )
+
+;;; runite-theme.el ends here
