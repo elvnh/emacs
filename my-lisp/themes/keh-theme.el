@@ -23,13 +23,16 @@
    (bg-highlight-subtle "#2b353b")
    (bg-highlight-intense "#333e46")
    (bg-highlight-very-intense "#53636f")
-   (bg-highlight-green "#3e7854")
-   (bg-highlight-red "#783e3e")
    (bg-highlight-cyan "#597b95")
+   (bg-highlight-green "#315246") ;; 375c4e
+   (bg-highlight-red "#643c3c")
+   (bg-highlight-green-dark "#2e483a")
+   (bg-highlight-red-dark "#523434")
 
    ;; 81.6
    ;; #bbd0bc
    ;; original #bbd0d0
+   ;; TODO: fg-main and fg-gray are almost same color now
    (fg-main "#bbd0d0") ;; TODO: this should stick out at bit more
    (fg-neutral "#8aa8bf")
 
@@ -96,7 +99,6 @@
    (show-paren-mismatch (:background bg-highlight-red))
 
    ;; magit
-   ;; TODO: green and red in magit don't look very good
    (magit-section-heading (:foreground fg-accent-blue-3 :weight 'bold))
    (magit-section-highlight (:background bg-highlight-subtle :foreground fg-cyan))
 
@@ -104,9 +106,11 @@
    (magit-diff-file-heading-highlight (:foreground fg-main :background bg-highlight-subtle :weight 'bold))
    (magit-diff-added-highlight (:foreground fg-main :background bg-highlight-green))
    (magit-diff-removed-highlight (:foreground fg-main :background bg-highlight-red))
-
+   (magit-diff-added (:foreground fg-main :background bg-highlight-green-dark))
+   (magit-diff-removed (:foreground fg-main :background bg-highlight-red-dark))
+   (magit-diff-context-highlight (:foreground fg-main :background bg-highlight-subtle))
    (magit-diff-context (:foreground fg-main :background bg-highlight-very-subtle))
-   (magit-diff-context-highlight (:foreground fg-main :background bg-highlight-intense))
+
 
    (magit-diff-hunk-heading-highlight (:foreground fg-main :background bg-border :weight 'bold))
    (magit-diff-hunk-heading-selection (:foreground fg-main :background bg-border :weight 'bold))
