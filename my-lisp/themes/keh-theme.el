@@ -34,6 +34,7 @@
    (fg-neutral "#8aa8bf")
 
    ;; TODO: rename prefix to highlight instead of accent
+   (fg-highlight-steel-blue "#96b7d0")
    (fg-accent-blue-1 "#72cbd0")
    (fg-accent-blue-2 "#9bd0cd")
    (fg-accent-blue-3 "#6fb2d0")
@@ -63,8 +64,6 @@
 
    )
 
-  ;; :slant 'italic
-
   (
    (default (:background bg-main :foreground fg-main))
    (cursor (:background bg-highlight-cyan))
@@ -86,11 +85,15 @@
    (font-lock-type-face (:foreground fg-accent-blue-1))
    (font-lock-variable-name-face (:foreground fg-accent-blue-2))
    (font-lock-keyword-face (:foreground fg-accent-blue-3 :weight 'bold))
-   (font-lock-function-name-face (:foreground fg-gray))
+   (font-lock-function-name-face (:foreground fg-highlight-steel-blue))
    (font-lock-string-face (:foreground fg-accent-green))
    (font-lock-preprocessor-face (:foreground fg-cyan-bright))
    (font-lock-constant-face (:foreground fg-cyan-bright))
    (font-lock-builtin-face (:foreground fg-accent-bright :weight 'light))
+
+   ;; parens
+   (show-paren-match (:background bg-highlight-very-intense))
+   (show-paren-mismatch (:background bg-highlight-red))
 
    ;; magit
    ;; TODO: green and red in magit don't look very good
