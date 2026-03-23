@@ -99,8 +99,12 @@
    (show-paren-mismatch (:background bg-highlight-red))
 
    ;; magit
+   (magit-branch-local (:foreground fg-accent-blue-1))
+   (magit-branch-remote (:foreground fg-accent-green))
+   (magit-branch-upstream (:foreground fg-accent-blue-2 :slant 'italic))
+
    (magit-section-heading (:foreground fg-accent-blue-3 :weight 'bold))
-   (magit-section-highlight (:background bg-highlight-subtle :foreground fg-cyan))
+   (magit-section-highlight (:background bg-highlight-subtle :weight 'bold))
 
    (magit-diff-file-heading (:foreground fg-main))
    (magit-diff-file-heading-highlight (:foreground fg-main :background bg-highlight-subtle :weight 'bold))
@@ -110,7 +114,6 @@
    (magit-diff-removed (:foreground fg-main :background bg-highlight-red-dark))
    (magit-diff-context-highlight (:foreground fg-main :background bg-highlight-subtle))
    (magit-diff-context (:foreground fg-main :background bg-highlight-very-subtle))
-
 
    (magit-diff-hunk-heading-highlight (:foreground fg-main :background bg-border :weight 'bold))
    (magit-diff-hunk-heading-selection (:foreground fg-main :background bg-border :weight 'bold))
@@ -130,7 +133,7 @@
    (compilation-mode-line-run (:foreground fg-accent-blue-2 :weight 'bold))
 
    ;; vertico
-   (vertico-current (:foreground fg-cyan :background bg-highlight-subtle)) ;; TODO: make text brighter
+   (vertico-current (:foreground fg-cyan-bright :background bg-highlight-subtle))
 
    ;; marginalia
    (marginalia-documentation (:foreground fg-neutral :slant 'italic))
