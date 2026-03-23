@@ -27,11 +27,11 @@
    (bg-highlight-red "#783e3e")
    (bg-highlight-cyan "#597b95")
 
-   (fg-main "#c4dac5") ;; TODO: this still sticks out a bit too much
+   (fg-main "#c4dac5") ;; TODO: this should stick out at bit more
    (fg-neutral "#84a1b7")
 
-   ;; TODO: make type colors a bit more muted
-   (fg-accent-blue-1 "#76d2d7")
+   ;; TODO: rename prefix to highlight instead of accent
+   (fg-accent-blue-1 "#72cbd0")
    (fg-accent-blue-2 "#9bd0cd")
    (fg-accent-blue-3 "#6fb2d0")
    (fg-accent-bright "#c2eeec")
@@ -77,7 +77,7 @@
 
    (minibuffer-prompt (:foreground fg-accent-blue-3 :weight 'bold))
    (button (:underline t :weight 'bold :foreground fg-cyan-bright))
-   (error  (:foreground fg-red :weight 'bold))
+   (error (:foreground fg-red :weight 'bold))
 
    (font-lock-comment-face (:foreground fg-neutral :slant 'italic))
    (font-lock-type-face (:foreground fg-accent-blue-1))
@@ -85,7 +85,7 @@
    (font-lock-keyword-face (:foreground fg-accent-blue-3 :weight 'bold))
    (font-lock-function-name-face (:foreground fg-gray))
    (font-lock-string-face (:foreground fg-accent-green))
-   (font-lock-preprocessor-face (:foreground fg-cyan))
+   (font-lock-preprocessor-face (:foreground fg-cyan-bright))
    (font-lock-constant-face (:foreground fg-cyan-bright))
    (font-lock-builtin-face (:foreground fg-accent-bright :weight 'light))
 
