@@ -64,7 +64,6 @@
 
 ;; formatting
 (setopt
- indent-tabs-mode nil
  tab-width 4
  fill-column 100 ;; TODO: make this lower when in prog-mode
  )
@@ -87,8 +86,9 @@
   :custom
   (c-default-style "elvnh")
 
-  :hook
-  ((c-mode c++-mode) . c-toggle-auto-newline))
+  ;; :hook
+  ;;((c-mode c++-mode) . c-toggle-auto-newline)
+  )
 
 (use-package electric-pair
   :ensure nil
@@ -113,6 +113,11 @@
   (:map dired-mode-map
         ("C-c r" . dired-toggle-read-only)))
 
+(use-package text-mode
+  :ensure nil
+  :hook
+  (text-mode . (lambda () (indent-tabs-mode -1))))
+
 (use-package prog
   :ensure nil
   :bind
@@ -120,9 +125,14 @@
         ("M-h" . ff-find-other-file)
         ("M-H" . ff-find-other-file-other-window))
 
+  :hook
+  ;; TODO: find out what activates indent-tabs-mode and fix this properly
+  (prog-mode . (lambda () (indent-tabs-mode -1)))
+
   :config
   (keymap-set prog-mode-map "<remap> <fill-paragraph>" 'ignore)
   (keymap-set c-mode-map "<remap> <c-fill-paragraph>" 'ignore))
+
 
 (use-package recentf
   :ensure nil
@@ -364,7 +374,6 @@
   :demand t
   :ensure nil)
 
-
 ;; keybindings
 (bind-keys
  ("M-u" . undo)
@@ -380,4 +389,6 @@
  ("C-q" . mark-word)
  ("C-c c" . recompile)
  ("C-c n" . next-error)
- ("C-c p" . previous-error))
+ ("C-c p" . previous-error)
+ ("C-x c" . beginning-of-buffer)
+ ("C-x C" . end-of-buffer))

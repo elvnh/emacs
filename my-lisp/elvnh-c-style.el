@@ -1,6 +1,7 @@
 (c-add-style "elvnh"
              '("linux"
-               (c-basic-offset . 4)     ; Guessed value
+               (indent-tabs-mode . nil)
+               (c-basic-offset . 4)
                (c-hanging-braces-alist
                 (class-open after)
                 (brace-list-open)
