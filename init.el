@@ -206,12 +206,17 @@
 (use-package eglot
   :ensure nil
 
+  :hook
+  ((c-mode c++-mode) . eglot-ensure)
+
   :config
   (add-to-list 'eglot-server-programs ''((c++-mode c-mode) "clangd"))
   (add-hook 'eglot-managed-mode-hook
             (lambda ()
               (eglot-inlay-hints-mode -1)
-              (setq-local eldoc-echo-area-use-multiline-p nil))))
+              (setq-local eldoc-echo-area-use-multiline-p nil)))
+
+  (add-to-list 'eglot-stay-out-of 'flymake))
 
 (use-package slime
   :custom
