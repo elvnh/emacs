@@ -64,4 +64,8 @@ If no argument is provided, POS defaults to the current point."
       (list a  b)
     (list b a)))
 
+(defun keh/file-exists-in-directory-p (file dir)
+  (let ((path (concat dir file)))
+    (file-exists-p path)))
+
 (provide 'helpers)
