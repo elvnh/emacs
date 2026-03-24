@@ -37,7 +37,7 @@
    (fg-red "#d23a3a")
    (fg-red-bright "#da4a4a")
    (fg-blue "#4367d0")
-   (fg-blue-bright "#7d9df9")
+   (fg-blue-bright "#8c92f9")
    (fg-gray "#b5d0ce")
    (fg-green "#5aa673")
    (fg-green-bright "#47d270")
@@ -113,6 +113,9 @@
    (magit-diff-hunk-heading-selection (:foreground fg-main :background bg-border :weight 'bold))
    (magit-diff-lines-heading (:foreground fg-main :background bg-shadow2 :weight 'bold))
    (magit-diff-lines-boundary (:foreground fg-accent-secondary :background fg-accent-secondary :weight 'bold))
+
+   (magit-diff-file-heading-selection (:foreground fg-blue-bright))
+   (magit-section-heading-selection (:foreground fg-blue-bright))
 
    ;; org
    (org-level-1 (:foreground fg-accent-main2))
