@@ -94,6 +94,9 @@
    (show-paren-match (:background bg-shadow3))
    (show-paren-mismatch (:background bg-highlight-red))
 
+   ;; dired
+   (dired-directory (:foreground fg-accent-main0))
+
    ;; magit
    (magit-branch-local (:foreground fg-accent-main0))
    (magit-branch-remote (:foreground fg-accent-tertiary))
