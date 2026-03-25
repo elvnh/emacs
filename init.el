@@ -86,6 +86,10 @@
   :custom
   (c-default-style "elvnh")
 
+  :bind
+  (:map c-mode-map
+        ("<f12>" . keh/insert-header-guard))
+
   ;; :hook
   ;;((c-mode c++-mode) . c-toggle-auto-newline)
   )
@@ -208,6 +212,9 @@
 
   :hook
   ((c-mode c++-mode) . eglot-ensure)
+
+  :custom
+  (eglot-ignored-server-capabilities '(:documentHighlightProvider))
 
   :config
   (add-to-list 'eglot-server-programs ''((c++-mode c-mode) "clangd"))

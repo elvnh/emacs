@@ -1,4 +1,4 @@
- ;;; helpers.el --- Non-interactive helper functions  -*- lexical-binding: t -*-
+;;; helpers.el --- Non-interactive helper functions  -*- lexical-binding: t -*-
 
 (defun keh/regex-full-match-p (pattern str)
   "Returns t if the entire string STR matches PATTERN."
@@ -67,5 +67,28 @@ If no argument is provided, POS defaults to the current point."
 (defun keh/file-exists-in-directory-p (file dir)
   (let ((path (concat dir file)))
     (file-exists-p path)))
+
+(defun keh/count-lines-in-string (string &optional count-empty)
+  (with-temp-buffer
+    (insert string)
+    (count-lines (point-min) (point-max) count-empty)))
+
+;; TODO: allow supplying buffer argument
+(defun keh/buffer-starts-with-string (str)
+  (when (>= (buffer-size) (length str))
+    (let* ((begin (point-min))
+           (end (+ begin (length str)))
+           (substr (buffer-substring-no-properties begin end)))
+      (string= str substr))))
+
+(defun keh/buffer-ends-with-string (str &optional ignore-trailing-newline)
+  (when (>= (buffer-size) (length str))
+    (let* ((end (point-max))
+           (begin (1- (- end (length str))))
+           (substr (buffer-substring-no-properties
+                    (max begin (point-min)) end)))
+      (if ignore-trailing-newline
+          (string-match-p (concat str "[\n]?\\'") substr)
+        (string-match-p (concat str "\\'") substr)))))
 
 (provide 'helpers)

@@ -88,6 +88,8 @@
    (font-lock-constant-face (:foreground fg-cyan-bright))
    (font-lock-builtin-face (:foreground fg-accent-secondary :weight 'light))
 
+   (query-replace (:background bg-shadow3))
+
    ;; parens
    (show-paren-match (:background bg-shadow3))
    (show-paren-mismatch (:background bg-highlight-red))
