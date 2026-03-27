@@ -90,7 +90,12 @@
   (:map c-mode-map
         ("<f12>" . keh/insert-header-guard))
 
-  ;; :hook
+  :config
+  (defun keh/set-c-fill-column-width ()
+    (setq-local fill-column 80))
+
+  :hook
+  ((c-mode c++-mode) . keh/set-c-fill-column-width)
   ;;((c-mode c++-mode) . c-toggle-auto-newline)
   )
 
