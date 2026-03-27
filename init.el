@@ -270,7 +270,11 @@
     (mapcar
      (lambda (cmd)
        (put cmd 'repeat-map keymap))
-     cmds)))
+     cmds))
+
+  :init
+  ;; Disable repeat for certain commands
+  (put 'other-window 'repeat-map nil))
 
 ;; TODO: remove mc prompting for confirmation when doing some commands while
 ;; multiple cursors are active
