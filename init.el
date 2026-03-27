@@ -210,7 +210,13 @@
   :init
   (global-corfu-mode))
 
-(use-package magit)
+(use-package magit
+  :config
+  (defun keh/set-commit-column-width ()
+    (setq-local fill-column 80))
+
+  :hook
+  (git-commit-mode . keh/set-commit-column-width))
 
 (use-package eglot
   :ensure nil
