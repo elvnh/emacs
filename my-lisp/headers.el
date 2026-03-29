@@ -100,6 +100,9 @@
      ((keh/is-implementation-file ext)
       (setq to-insert (keh/get-include-directive-string file))))
     ;; TODO: check that they don't already exist
-    (keh/insert-head-and-tail-in-buffer (car to-insert) (cdr to-insert))))
+    (cl-destructuring-bind (head . tail) to-insert
+      (unless (and (keh/buffer-starts-with-string head)
+                   (keh/buffer-ends-with-string tail))
+        (keh/insert-head-and-tail-in-buffer (car to-insert) (cdr to-insert))))))
 
 (provide 'headers)
