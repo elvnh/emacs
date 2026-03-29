@@ -226,8 +226,12 @@
 
   :custom
   (eglot-ignored-server-capabilities '(:documentHighlightProvider))
+  (eglot-events-buffer-size 0)
+  (eglot-sync-connect nil)
+  (eglot-connect-timeout nil)
 
   :config
+  (fset #'jsonrpc--log-event #'ignore)
   (add-to-list 'eglot-server-programs ''((c++-mode c-mode) "clangd"))
   (add-hook 'eglot-managed-mode-hook
             (lambda ()
