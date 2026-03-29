@@ -3,15 +3,24 @@
 (defvar keh/use-old-school-header-guards t)
 (defvar keh/use-hpp-extension nil)
 
+(defun keh/insert-head-in-buffer (head)
+  (save-mark-and-excursion
+  (when head
+      (beginning-of-buffer)
+      (insert head))))
+
+
+(defun keh/insert-tail-in-buffer (tail)
+  (save-mark-and-excursion
+  (when tail
+      (end-of-buffer)
+      (insert tail))))
+
 (defun keh/insert-head-and-tail-in-buffer (head &optional tail)
   (let ((line (line-number-at-pos))
         (col (current-column)))
-    (when head
-      (beginning-of-buffer)
-      (insert head))
-    (when tail
-      (end-of-buffer)
-      (insert tail))
+    (keh/insert-head-in-buffer head)
+    (keh/insert-tail-in-buffer tail)
     (goto-line (+ line
                   (if head
                       (keh/count-lines-in-string head t)
@@ -99,7 +108,6 @@
       (setq to-insert (keh/get-header-guard-string file)))
      ((keh/is-implementation-file ext)
       (setq to-insert (keh/get-include-directive-string file))))
-    ;; TODO: check that they don't already exist
     (cl-destructuring-bind (head . tail) to-insert
       (unless (and (keh/buffer-starts-with-string head)
                    (keh/buffer-ends-with-string tail))
