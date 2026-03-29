@@ -3,6 +3,21 @@
 (defvar keh/use-old-school-header-guards t)
 (defvar keh/use-hpp-extension nil)
 
+(defun keh/insert-head-and-tail-in-buffer (head &optional tail)
+  (let ((line (line-number-at-pos))
+        (col (current-column)))
+    (when head
+      (beginning-of-buffer)
+      (insert head))
+    (when tail
+      (end-of-buffer)
+      (insert tail))
+    (goto-line (+ line
+                  (if head
+                      (keh/count-lines-in-string head t)
+                    0)))
+    (move-to-column col)))
+
 (defun keh/get-header-guard-string (filename)
   (if keh/use-old-school-header-guards
       (let ((define (concat (upcase (file-name-base filename))
@@ -11,34 +26,23 @@
               (format "\n\n#endif // %s" define)))
     (cons "#pragma once\n\n" nil)))
 
+(defun keh/get-include-directive-string (filename)
+  (format "#include \"%s.%s\"\n\n"
+          (file-name-base filename)
+          (keh/get-header-file-extension)))
+
 (defun keh/buffer-contains-header-guard (guard)
   (and
    (keh/buffer-starts-with-string (car guard))
    (or (not (cadr guard)) (keh/buffer-ends-with-string guard-tail))))
 
-(defun keh/insert-header-guard-in-buffer (guard)
-  (cl-destructuring-bind (head . tail) guard
-    (let ((line (line-number-at-pos))
-          (col (current-column)))
-      (beginning-of-buffer)
-      (insert head)
-      (end-of-buffer)
-      (and tail (insert tail))
-      (goto-line (+ line
-                    (keh/count-lines-in-string head t)))
-      (move-to-column col))))
-
 (defun keh/insert-header-guard ()
-  (interactive)
   (let ((guard (keh/get-header-guard-string (buffer-file-name))))
-    (keh/insert-header-guard-in-buffer guard)))
+    (keh/insert-head-and-tail-in-buffer (car guard) (cdr guard))))
 
-;; TODO: make this insert at beginning, can generalize header guard inserting
-;; to inserting a head an tail to buffer
 (defun keh/insert-include-directive ()
-  (insert (format "#include \"%s.%s\""
-                  (file-name-base (buffer-file-name))
-                  (keh/get-header-file-extension))))
+  (let ((include (keh/get-include-directive-string (buffer-file-name))))
+    (keh/insert-head-and-tail-in-buffer include)))
 
 (defun keh/get-header-file-extension ()
   (cl-case c-buffer-is-cc-mode
