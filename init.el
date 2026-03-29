@@ -396,6 +396,7 @@
   (defun keh/add-other-file-hook ()
     (add-hook 'ff-post-load-hook #'keh/insert-header-guard-or-include-directive))
 
+  :after cc-mode
   :bind
   (:map c-mode-map
         ("<f12>" . keh/insert-header-guard-or-include-directive))
