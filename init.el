@@ -237,7 +237,6 @@
             (lambda ()
               (eglot-inlay-hints-mode -1)
               (setq-local eldoc-echo-area-use-multiline-p nil)))
-
   (add-to-list 'eglot-stay-out-of 'flymake))
 
 (use-package slime
