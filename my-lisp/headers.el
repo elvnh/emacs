@@ -1,10 +1,10 @@
 ;;; headers.el --- Functions for creating headers/implementation files  -*- lexical-binding: t -*-
 
-(defvar keh/old-school-header-guards t)
+(defvar keh/use-old-school-header-guards t)
 (defvar keh/use-hpp-extension nil)
 
 (defun keh/get-header-guard-string (filename)
-  (if keh/old-school-header-guards
+  (if keh/use-old-school-header-guards
       (let ((define (concat (upcase (file-name-base filename))
                             "_" (upcase (file-name-extension filename)))))
         (cons (format "#ifndef %s\n#define %s\n\n" define define)
@@ -30,19 +30,19 @@
 
 (defun keh/insert-header-guard ()
   (interactive)
-  (let* ((file (buffer-file-name))
-         (ext (file-name-extension file))
-         (guard (keh/get-header-guard-string file)))
-    (unless (or (keh/buffer-contains-header-guard guard)
-                (not (or (string= ext "h") ;; TODO c-buffer-is-cc-mode
-                         (string= ext "hpp"))))
-      (keh/insert-header-guard-in-buffer guard))))
+  (let ((guard (keh/get-header-guard-string (buffer-file-name))))
+    (keh/insert-header-guard-in-buffer guard)))
+
+(defun keh/insert-include-directive ()
+  (insert (format "#include \"%s.%s\""
+                  (file-name-base (buffer-file-name))
+                  (keh/get-header-file-extension))))
 
 (defun keh/get-header-file-extension ()
   (cl-case c-buffer-is-cc-mode
-   ('c-mode
+   (c-mode
     "h")
-   ('c++-mode
+   (c++-mode
     (if keh/use-hpp-extension
         "hpp"
       "h"))
@@ -50,42 +50,45 @@
 
 (defun keh/get-implementation-file-extension ()
   (cl-case c-buffer-is-cc-mode
-   ('c-mode
+   (c-mode
     "c")
-   ('c++-mode
+   (c++-mode
       "cpp")
    (t (error "Can only get implementation file extension when in c-mode or c++-mode."))))
 
-;; TODO: don't create header file if it exists, even if it doesn't match with extension preference
-(defun keh/maybe-create-header-file (name)
-  (let* ((ext (keh/get-header-file-extension))
-        (file (concat name "." ext)))
-    (unless (file-exists-p file)
-      (find-file file)
-      (keh/insert-header-guard)
-      (save-buffer))))
+(defun keh/create-other-file (name extension on-create)
+  (let ((file (concat name "." extension)))
+    (find-file file)
+    (funcall on-create)
+    (save-buffer)
+    (buffer-file-name)))
 
-(defun keh/maybe-create-implementation-file (name)
-  (let* ((ext (keh/get-implementation-file-extension))
-         (file (concat name "." ext)))
-    (unless (file-exists-p file)
-      (find-file file)
-      (insert (format "#include \"%s.%s\""
-                      name
-                      (keh/get-header-file-extension)))
-      (save-buffer))))
+(defun keh/create-header-file (name)
+  (keh/create-other-file name
+                         (keh/get-header-file-extension)
+                         #'keh/insert-header-guard))
 
-(defun keh/maybe-create-implementation-or-header-file (&rest _)
-  (save-window-excursion
-    (let* ((file (buffer-file-name))
-           (base (file-name-base file))
-           (ext (file-name-extension file)))
-      (cond
-       ((or (string= ext "c")
-            (string= ext "cpp"))
-        (keh/maybe-create-header-file base))
-       ((or (string= ext "h")
-            (string= ext "hpp"))
-        (keh/maybe-create-implementation-file base))))))
+(defun keh/create-implementation-file (name)
+  (keh/create-other-file name
+                         (keh/get-implementation-file-extension)
+                         #'keh/insert-include-directive))
+
+(defun keh/is-header-file (ext)
+  (or (string= ext "h")
+      (string= ext "hpp")))
+
+(defun keh/is-implementation-file (ext)
+  (or (string= ext "c")
+      (string= ext "cpp")))
+
+(defun keh/insert-header-guard-or-include-directive ()
+  (let* ((file (buffer-file-name))
+         (base (file-name-base file))
+         (ext (file-name-extension file)))
+    (cond
+     ((keh/is-header-file ext)
+      (keh/insert-header-guard))
+     ((keh/is-implementation-file ext)
+      (keh/insert-include-directive)))))
 
 (provide 'headers)

@@ -386,6 +386,17 @@
   :config
   (keymap-set prog-mode-map "<remap> <comment-region>" 'keh/toggle-comment))
 
+(use-package headers
+  :demand t
+  :ensure nil
+
+  :config
+  (defun keh/add-other-file-hook ()
+    (add-hook 'ff-post-load-hook #'keh/insert-header-guard-or-include-directive))
+
+  :hook
+  ((c-mode c++-mode) . keh/add-other-file-hook))
+
 (use-package smart-deletion
   :demand t
   :ensure nil
