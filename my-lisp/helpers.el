@@ -74,7 +74,7 @@ If no argument is provided, POS defaults to the current point."
     (count-lines (point-min) (point-max) count-empty)))
 
 ;; TODO: make these more efficient
-(defun keh/buffer-starts-with-string (str &optional ignore-leading-whitespace)
+(defun keh/buffer-starts-with (str &optional ignore-leading-whitespace)
   (when (>= (buffer-size) (length str))
     (let* ((begin (point-min))
            (end (+ begin (length str)))
@@ -83,7 +83,7 @@ If no argument is provided, POS defaults to the current point."
           (setq buf (string-trim-right buf)))
       (string-match-p str buf))))
 
-(defun keh/buffer-ends-with-string (str &optional ignore-trailing-whitespace)
+(defun keh/buffer-ends-with (str &optional ignore-trailing-whitespace)
   (when (>= (buffer-size) (length str))
     (let* ((end (point-max))
            (begin (1- (- end (length str))))
@@ -91,5 +91,28 @@ If no argument is provided, POS defaults to the current point."
       (if ignore-trailing-whitespace
           (setq buf (string-trim-right buf)))
       (string-match-p (concat str "\\'") buf))))
+
+(defun keh/insert-head-in-buffer (head)
+  (save-mark-and-excursion
+  (when head
+      (beginning-of-buffer)
+      (insert head))))
+
+(defun keh/insert-tail-in-buffer (tail)
+  (save-mark-and-excursion
+  (when tail
+      (end-of-buffer)
+      (insert tail))))
+
+(defun keh/insert-head-and-tail-in-buffer (head &optional tail)
+  (let ((line (line-number-at-pos))
+        (col (current-column)))
+    (keh/insert-head-in-buffer head)
+    (keh/insert-tail-in-buffer tail)
+    (goto-line (+ line
+                  (if head
+                      (keh/count-lines-in-string head t)
+                    0)))
+    (move-to-column col)))
 
 (provide 'helpers)

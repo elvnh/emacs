@@ -1,30 +1,9 @@
 ;;; headers.el --- Functions for creating headers/implementation files  -*- lexical-binding: t -*-
 
+(require 'helpers)
+
 (defvar keh/use-old-school-header-guards t)
 (defvar keh/use-hpp-extension nil)
-
-(defun keh/insert-head-in-buffer (head)
-  (save-mark-and-excursion
-  (when head
-      (beginning-of-buffer)
-      (insert head))))
-
-(defun keh/insert-tail-in-buffer (tail)
-  (save-mark-and-excursion
-  (when tail
-      (end-of-buffer)
-      (insert tail))))
-
-(defun keh/insert-head-and-tail-in-buffer (head &optional tail)
-  (let ((line (line-number-at-pos))
-        (col (current-column)))
-    (keh/insert-head-in-buffer head)
-    (keh/insert-tail-in-buffer tail)
-    (goto-line (+ line
-                  (if head
-                      (keh/count-lines-in-string head t)
-                    0)))
-    (move-to-column col)))
 
 (defun keh/get-header-guard-string (filename)
   (if keh/use-old-school-header-guards
@@ -69,10 +48,10 @@
 (defun keh/insert-missing-header-guard-or-include-directive (to-insert)
   (cl-destructuring-bind (head . tail) to-insert
     (when (and head
-               (not (keh/buffer-starts-with-string (string-trim head) t)))
+               (not (keh/buffer-starts-with (string-trim head) t)))
       (keh/insert-head-in-buffer head))
     (when (and tail
-               (not (keh/buffer-ends-with-string (string-trim tail) t)))
+               (not (keh/buffer-ends-with (string-trim tail) t)))
       (keh/insert-tail-in-buffer tail))))
 
 (defun keh/insert-header-guard-or-include-directive ()
