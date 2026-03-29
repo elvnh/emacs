@@ -56,12 +56,14 @@
       "cpp")
    (t (error "Can only get implementation file extension when in c-mode or c++-mode."))))
 
+;; TODO: don't create header file if it exists, even if it doesn't match with extension preference
 (defun keh/maybe-create-header-file (name)
-  (let ((ext (keh/get-header-file-extension))
+  (let* ((ext (keh/get-header-file-extension))
         (file (concat name "." ext)))
-    (unless (file-exists-p)
+    (unless (file-exists-p file)
       (find-file file)
-      (keh/insert-header-guard))))
+      (keh/insert-header-guard)
+      (save-buffer))))
 
 (defun keh/maybe-create-implementation-file (name)
   (let* ((ext (keh/get-implementation-file-extension))
@@ -70,9 +72,10 @@
       (find-file file)
       (insert (format "#include \"%s.%s\""
                       name
-                      (keh/get-header-file-extension))))))
+                      (keh/get-header-file-extension)))
+      (save-buffer))))
 
-(defun keh/maybe-create-implementation-or-header-file ()
+(defun keh/maybe-create-implementation-or-header-file (&rest _)
   (save-window-excursion
     (let* ((file (buffer-file-name))
            (base (file-name-base file))
@@ -80,9 +83,9 @@
       (cond
        ((or (string= ext "c")
             (string= ext "cpp"))
-        (keh/create-header-file base))
+        (keh/maybe-create-header-file base))
        ((or (string= ext "h")
             (string= ext "hpp"))
-        (keh/create-implementation-file base))))))
+        (keh/maybe-create-implementation-file base))))))
 
 (provide 'headers)
