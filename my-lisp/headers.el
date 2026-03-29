@@ -27,22 +27,23 @@
     (cons "#pragma once\n\n" nil)))
 
 (defun keh/get-include-directive-string (filename)
-  (format "#include \"%s.%s\"\n\n"
-          (file-name-base filename)
-          (keh/get-header-file-extension)))
+  (cons (format "#include \"%s.%s\"\n\n"
+                (file-name-base filename)
+                (keh/get-header-file-extension))
+        nil))
 
 (defun keh/buffer-contains-header-guard (guard)
   (and
    (keh/buffer-starts-with-string (car guard))
    (or (not (cadr guard)) (keh/buffer-ends-with-string guard-tail))))
 
-(defun keh/insert-header-guard ()
-  (let ((guard (keh/get-header-guard-string (buffer-file-name))))
-    (keh/insert-head-and-tail-in-buffer (car guard) (cdr guard))))
+;; (defun keh/insert-header-guard ()
+;;   (let ((guard (keh/get-header-guard-string (buffer-file-name))))
+;;     (keh/insert-head-and-tail-in-buffer (car guard) (cdr guard))))
 
-(defun keh/insert-include-directive ()
-  (let ((include (keh/get-include-directive-string (buffer-file-name))))
-    (keh/insert-head-and-tail-in-buffer include)))
+;; (defun keh/insert-include-directive ()
+;;   (let ((include (keh/get-include-directive-string (buffer-file-name))))
+;;     (keh/insert-head-and-tail-in-buffer include)))
 
 (defun keh/get-header-file-extension ()
   (cl-case c-buffer-is-cc-mode
@@ -62,22 +63,22 @@
       "cpp")
    (t (error "Can only get implementation file extension when in c-mode or c++-mode."))))
 
-(defun keh/create-other-file (name extension on-create)
-  (let ((file (concat name "." extension)))
-    (find-file file)
-    (funcall on-create)
-    (save-buffer)
-    (buffer-file-name)))
+;; (defun keh/create-other-file (name extension on-create)
+;;   (let ((file (concat name "." extension)))
+;;     (find-file file)
+;;     (funcall on-create)
+;;     (save-buffer)
+;;     (buffer-file-name)))
 
-(defun keh/create-header-file (name)
-  (keh/create-other-file name
-                         (keh/get-header-file-extension)
-                         #'keh/insert-header-guard))
+;; (defun keh/create-header-file (name)
+;;   (keh/create-other-file name
+;;                          (keh/get-header-file-extension)
+;;                          #'keh/insert-header-guard))
 
-(defun keh/create-implementation-file (name)
-  (keh/create-other-file name
-                         (keh/get-implementation-file-extension)
-                         #'keh/insert-include-directive))
+;; (defun keh/create-implementation-file (name)
+;;   (keh/create-other-file name
+;;                          (keh/get-implementation-file-extension)
+;;                          #'keh/insert-include-directive))
 
 (defun keh/is-header-file (ext)
   (or (string= ext "h")
@@ -91,11 +92,14 @@
   (interactive)
   (let* ((file (buffer-file-name))
          (base (file-name-base file))
-         (ext (file-name-extension file)))
+         (ext (file-name-extension file))
+         to-insert)
     (cond
      ((keh/is-header-file ext)
-      (keh/insert-header-guard))
+      (setq to-insert (keh/get-header-guard-string file)))
      ((keh/is-implementation-file ext)
-      (keh/insert-include-directive)))))
+      (setq to-insert (keh/get-include-directive-string file))))
+    ;; TODO: check that they don't already exist
+    (keh/insert-head-and-tail-in-buffer (car to-insert) (cdr to-insert))))
 
 (provide 'headers)
