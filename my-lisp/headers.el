@@ -33,6 +33,8 @@
   (let ((guard (keh/get-header-guard-string (buffer-file-name))))
     (keh/insert-header-guard-in-buffer guard)))
 
+;; TODO: make this insert at beginning, can generalize header guard inserting
+;; to inserting a head an tail to buffer
 (defun keh/insert-include-directive ()
   (insert (format "#include \"%s.%s\""
                   (file-name-base (buffer-file-name))
@@ -82,6 +84,7 @@
       (string= ext "cpp")))
 
 (defun keh/insert-header-guard-or-include-directive ()
+  (interactive)
   (let* ((file (buffer-file-name))
          (base (file-name-base file))
          (ext (file-name-extension file)))

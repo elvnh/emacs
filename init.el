@@ -86,10 +86,6 @@
   :custom
   (c-default-style "elvnh")
 
-  :bind
-  (:map c-mode-map
-        ("<f12>" . keh/insert-header-guard))
-
   :config
   (defun keh/set-c-fill-column-width ()
     (setq-local fill-column 80))
@@ -393,6 +389,10 @@
   :config
   (defun keh/add-other-file-hook ()
     (add-hook 'ff-post-load-hook #'keh/insert-header-guard-or-include-directive))
+
+  :bind
+  (:map c-mode-map
+        ("<f12>" . keh/insert-header-guard-or-include-directive))
 
   :hook
   ((c-mode c++-mode) . keh/add-other-file-hook))
