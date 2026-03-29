@@ -89,11 +89,12 @@
   (c-default-style "elvnh")
 
   :config
-  (defun keh/set-c-fill-column-width ()
-    (setq-local fill-column 80))
+  (defun keh/set-cc-buffer-locals ()
+    (setq-local fill-column 80)
+    (setq-local ff-ignore-include t))
 
   :hook
-  ((c-mode c++-mode) . keh/set-c-fill-column-width)
+  ((c-mode c++-mode) . keh/set-cc-buffer-locals)
   ;;((c-mode c++-mode) . c-toggle-auto-newline)
   )
 
@@ -143,7 +144,6 @@
   :config
   (keymap-set prog-mode-map "<remap> <fill-paragraph>" 'ignore)
   (keymap-set c-mode-map "<remap> <c-fill-paragraph>" 'ignore))
-
 
 (use-package recentf
   :ensure nil
