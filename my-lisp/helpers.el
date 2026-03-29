@@ -73,22 +73,23 @@ If no argument is provided, POS defaults to the current point."
     (insert string)
     (count-lines (point-min) (point-max) count-empty)))
 
-;; TODO: allow supplying buffer argument
-(defun keh/buffer-starts-with-string (str)
+;; TODO: make these more efficient
+(defun keh/buffer-starts-with-string (str &optional ignore-leading-whitespace)
   (when (>= (buffer-size) (length str))
     (let* ((begin (point-min))
            (end (+ begin (length str)))
-           (substr (buffer-substring-no-properties begin end)))
-      (string= str substr))))
+           (buf (buffer-string)))
+      (if ignore-leading-whitespace
+          (setq buf (string-trim-right buf)))
+      (string-match-p str buf))))
 
-(defun keh/buffer-ends-with-string (str &optional ignore-trailing-newline)
+(defun keh/buffer-ends-with-string (str &optional ignore-trailing-whitespace)
   (when (>= (buffer-size) (length str))
     (let* ((end (point-max))
            (begin (1- (- end (length str))))
-           (substr (buffer-substring-no-properties
-                    (max begin (point-min)) end)))
-      (if ignore-trailing-newline
-          (string-match-p (concat str "[\n]?\\'") substr)
-        (string-match-p (concat str "\\'") substr)))))
+           (buf (buffer-string)))
+      (if ignore-trailing-whitespace
+          (setq buf (string-trim-right buf)))
+      (string-match-p (concat str "\\'") buf))))
 
 (provide 'helpers)

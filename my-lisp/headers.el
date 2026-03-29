@@ -9,7 +9,6 @@
       (beginning-of-buffer)
       (insert head))))
 
-
 (defun keh/insert-tail-in-buffer (tail)
   (save-mark-and-excursion
   (when tail
@@ -41,19 +40,6 @@
                 (keh/get-header-file-extension))
         nil))
 
-(defun keh/buffer-contains-header-guard (guard)
-  (and
-   (keh/buffer-starts-with-string (car guard))
-   (or (not (cadr guard)) (keh/buffer-ends-with-string guard-tail))))
-
-;; (defun keh/insert-header-guard ()
-;;   (let ((guard (keh/get-header-guard-string (buffer-file-name))))
-;;     (keh/insert-head-and-tail-in-buffer (car guard) (cdr guard))))
-
-;; (defun keh/insert-include-directive ()
-;;   (let ((include (keh/get-include-directive-string (buffer-file-name))))
-;;     (keh/insert-head-and-tail-in-buffer include)))
-
 (defun keh/get-header-file-extension ()
   (cl-case c-buffer-is-cc-mode
    (c-mode
@@ -62,7 +48,7 @@
     (if keh/use-hpp-extension
         "hpp"
       "h"))
-   (t (error "Can only get header file extension when in c-mode or c++-mode."))))
+    (t (error "Can only get header file extension when in c-mode or c++-mode."))))
 
 (defun keh/get-implementation-file-extension ()
   (cl-case c-buffer-is-cc-mode
@@ -72,23 +58,6 @@
       "cpp")
    (t (error "Can only get implementation file extension when in c-mode or c++-mode."))))
 
-;; (defun keh/create-other-file (name extension on-create)
-;;   (let ((file (concat name "." extension)))
-;;     (find-file file)
-;;     (funcall on-create)
-;;     (save-buffer)
-;;     (buffer-file-name)))
-
-;; (defun keh/create-header-file (name)
-;;   (keh/create-other-file name
-;;                          (keh/get-header-file-extension)
-;;                          #'keh/insert-header-guard))
-
-;; (defun keh/create-implementation-file (name)
-;;   (keh/create-other-file name
-;;                          (keh/get-implementation-file-extension)
-;;                          #'keh/insert-include-directive))
-
 (defun keh/is-header-file (ext)
   (or (string= ext "h")
       (string= ext "hpp")))
@@ -96,6 +65,15 @@
 (defun keh/is-implementation-file (ext)
   (or (string= ext "c")
       (string= ext "cpp")))
+
+(defun keh/insert-missing-header-guard-or-include-directive (to-insert)
+  (cl-destructuring-bind (head . tail) to-insert
+    (when (and head
+               (not (keh/buffer-starts-with-string (string-trim head) t)))
+      (keh/insert-head-in-buffer head))
+    (when (and tail
+               (not (keh/buffer-ends-with-string (string-trim tail) t)))
+      (keh/insert-tail-in-buffer tail))))
 
 (defun keh/insert-header-guard-or-include-directive ()
   (interactive)
@@ -108,9 +86,6 @@
       (setq to-insert (keh/get-header-guard-string file)))
      ((keh/is-implementation-file ext)
       (setq to-insert (keh/get-include-directive-string file))))
-    (cl-destructuring-bind (head . tail) to-insert
-      (unless (and (keh/buffer-starts-with-string head)
-                   (keh/buffer-ends-with-string tail))
-        (keh/insert-head-and-tail-in-buffer (car to-insert) (cdr to-insert))))))
+    (keh/insert-missing-header-guard-or-include-directive to-insert)))
 
 (provide 'headers)
