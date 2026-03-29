@@ -32,6 +32,8 @@
   (keymap-global-unset "C-z" t)
   (keymap-global-unset "C-x C-c" t))
 (keymap-global-unset "C-h h" t)
+(keymap-global-unset "C-v" t)
+(keymap-global-unset "M-v" t)
 
 ;; GUI
 (setopt
@@ -121,7 +123,11 @@
 (use-package text-mode
   :ensure nil
   :hook
-  (text-mode . (lambda () (indent-tabs-mode -1))))
+  (text-mode . (lambda () (indent-tabs-mode -1)))
+
+  :bind
+  ("C-S-v" . scroll-up-command)
+  ("C-S-M-v" . scroll-down-command))
 
 (use-package prog
   :ensure nil
