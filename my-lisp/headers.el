@@ -54,6 +54,7 @@
                (not (keh/buffer-ends-with (string-trim tail) t)))
       (keh/insert-tail-in-buffer tail))))
 
+;; TODO: this doesn't work when on first line in buffer
 (defun keh/insert-header-guard-or-include-directive ()
   (interactive)
   (let* ((file (buffer-file-name))
@@ -65,6 +66,15 @@
       (setq to-insert (keh/get-header-guard-string file)))
      ((keh/is-implementation-file ext)
       (setq to-insert (keh/get-include-directive-string file))))
-    (keh/insert-missing-header-guard-or-include-directive to-insert)))
+    (keh/insert-missing-header-guard-or-include-directive to-insert)
+    to-insert))
+
+(defun keh/initialize-other-file ()
+  (unless (keh/buffer-blank-p)
+    (error "initialize-other-file called on non-blank buffer"))
+  (erase-buffer)
+  (let* ((inserted (keh/insert-header-guard-or-include-directive))
+         (head-line-count (keh/count-lines-in-string (car inserted))))
+    (goto-line (1+ head-line-count))))
 
 (provide 'headers)

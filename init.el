@@ -214,11 +214,12 @@
 
 (use-package magit
   :config
-  (defun keh/set-commit-column-width ()
+  (defun keh/commit-setup ()
+    (auto-fill-mode 1)
     (setq-local fill-column 80))
 
   :hook
-  (git-commit-mode . keh/set-commit-column-width))
+  (git-commit-mode . keh/commit-setup))
 
 (use-package eglot
   :ensure nil
@@ -396,7 +397,7 @@
 
   :config
   (defun keh/add-other-file-hook ()
-    (add-hook 'ff-file-created-hook #'keh/insert-header-guard-or-include-directive))
+    (add-hook 'ff-file-created-hook #'keh/initialize-other-file))
 
   :after cc-mode
   :bind

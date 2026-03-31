@@ -20,6 +20,7 @@ If LINE-NUMBER is nil, it defaults to the current line."
 If no argument is provided, LINE-NUMBER defaults to the current line."
   (or line-number (setq line-number (line-number-at-pos)))
   (let ((line (keh/get-line-as-string line-number)))
+    ;; TODO: replace with string-blank-p
     (keh/regex-full-match-p "[[:blank:]]*" line)))
 
 (defun keh/first-non-ws-in-line (&optional line-number)
@@ -114,5 +115,12 @@ If no argument is provided, POS defaults to the current point."
                       (keh/count-lines-in-string head t)
                     0)))
     (move-to-column col)))
+
+(defun keh/buffer-blank-p (&optional buffer)
+  (or buffer (current-buffer))
+  (with-current-buffer (buffer-name buffer)
+    (when (string-blank-p (buffer-substring-no-properties (point-min)
+                                                          (point-max)))
+      t)))
 
 (provide 'helpers)
