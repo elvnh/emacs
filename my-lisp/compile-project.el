@@ -13,7 +13,9 @@
 (defun keh/compile-project ()
   "Call `project-compile' with an appropriate compile command."
   (interactive)
-  (setq compile-command (keh/get-compile-command))
+  ;; Only get the command if it's not already set
+  (unless compile-command
+    (setq compile-command (keh/get-compile-command)))
   (project-compile))
 
 (provide 'compile-project)

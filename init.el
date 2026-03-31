@@ -341,6 +341,8 @@
 (use-package project
   :ensure nil
   :after compile-project
+  :config
+  (setq-default compile-command nil)
   :bind (:map project-prefix-map
               ("c" . keh/compile-project)))
 
