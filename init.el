@@ -1,5 +1,8 @@
 ;;; -*- lexical-binding: t -*-
 
+(unless (>= emacs-major-version 29)
+  (error "At least Emacs 29 is required to use this config file."))
+
 (setq custom-file (make-temp-file "emacs-custom-"))
 (add-to-list 'load-path "~/.emacs.d/my-lisp/")
 (setq custom-theme-directory "~/.emacs.d/my-lisp/themes")
