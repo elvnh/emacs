@@ -396,7 +396,7 @@
 
   :config
   (defun keh/add-other-file-hook ()
-    (add-hook 'ff-post-load-hook #'keh/insert-header-guard-or-include-directive))
+    (add-hook 'ff-file-created-hook #'keh/insert-header-guard-or-include-directive))
 
   :after cc-mode
   :bind
