@@ -50,7 +50,6 @@
 (set-frame-font "Iosevka 12")
 (split-window-horizontally)
 (toggle-frame-maximized)
-(load-theme 'runite t)
 
 ;; general
 (setopt
@@ -220,6 +219,8 @@
 
   :hook
   (git-commit-mode . keh/commit-setup))
+
+(use-package autothemer)
 
 (use-package eglot
   :ensure nil
@@ -443,3 +444,5 @@
  ("C-c p" . previous-error)
  ("C-x c" . beginning-of-buffer)
  ("C-x C" . end-of-buffer))
+
+(load-theme 'runite t)
