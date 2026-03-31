@@ -1,7 +1,7 @@
 ;;; -*- lexical-binding: t -*-
 
-(unless (>= emacs-major-version 29)
-  (error "At least Emacs 29 is required to use this config file."))
+(unless (>= emacs-major-version 30)
+  (error "At least Emacs 30 is required to use this config file."))
 
 (setq custom-file (make-temp-file "emacs-custom-"))
 (add-to-list 'load-path "~/.emacs.d/my-lisp/")
@@ -432,7 +432,7 @@
 ;; keybindings
 (bind-keys
  ("M-u" . undo)
- ("C-x k" . kill-this-buffer)
+ ("C-x k" . kill-current-buffer)
  ("C-x f" . find-file-other-window)
  ("C-M-f" . keh/same-file-other-window)
  ("M-o" . other-window)
