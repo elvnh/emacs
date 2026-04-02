@@ -232,7 +232,7 @@
   ((c-mode c++-mode) . eglot-ensure)
 
   :custom
-  (eglot-ignored-server-capabilities '(:documentHighlightProvider))
+  (eglot-ignored-server-capabilities '(:documentHighlightProvider :documentOnTypeFormattingProvider))
   (eglot-events-buffer-size 0)
   (eglot-sync-connect nil)
   (eglot-connect-timeout nil)
@@ -402,6 +402,9 @@
   :config
   (defun keh/add-other-file-hook ()
     (add-hook 'ff-file-created-hook #'keh/initialize-other-file))
+
+  (setq keh/use-old-school-header-guards t
+        keh/use-hpp-extension nil)
 
   :after cc-mode
   :bind
