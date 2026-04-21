@@ -88,7 +88,7 @@
   :ensure nil
 
   :custom
-  (c-default-style "elvnh")
+  (c-default-style "storm")
 
   :config
   (defun keh/set-cc-buffer-locals ()
@@ -130,7 +130,8 @@
 
   :bind
   ("C-S-v" . scroll-up-command)
-  ("C-S-M-v" . scroll-down-command))
+  ("C-S-M-v" . scroll-down-command)
+  ("C-c C-w" . subword-mode))
 
 (use-package prog
   :ensure nil
@@ -366,6 +367,10 @@
   :demand t
   :ensure nil)
 
+(use-package storm-c-style
+  :demand t
+  :ensure nil)
+
 (use-package utils
   :demand t
   :ensure nil)
@@ -448,7 +453,7 @@
  ("C-c c" . recompile)
  ("C-c n" . next-error)
  ("C-c p" . previous-error)
- ("C-x c" . beginning-of-buffer)
- ("C-x C" . end-of-buffer))
+ ("C-c g" . beginning-of-buffer)
+ ("C-c G" . end-of-buffer))
 
 (load-theme 'runite t)
