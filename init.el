@@ -69,7 +69,7 @@
 ;; formatting
 (setopt
  tab-width 4
- fill-column 100 ;; TODO: make this lower when in prog-mode
+ fill-column 90 ;; TODO: make this lower when in prog-mode
  )
 
 ;; packages
@@ -137,7 +137,7 @@
   :ensure nil
   :bind
   (:map prog-mode-map
-        ("M-h" . ff-find-other-file)
+        ("M-h" . (lambda () (interactive) (ff-find-other-file nil t)))
         ("M-H" . ff-find-other-file-other-window))
 
   :hook
