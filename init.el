@@ -1,5 +1,8 @@
 ;;; -*- lexical-binding: t -*-
 
+;; TODO:
+;; - Put char pair around region
+
 (unless (>= emacs-major-version 30)
   (error "At least Emacs 30 is required to use this config file."))
 
@@ -37,6 +40,7 @@
 (keymap-global-unset "C-h h" t)
 (keymap-global-unset "C-v" t)
 (keymap-global-unset "M-v" t)
+(keymap-global-unset "M-)" t)
 
 ;; GUI
 (setopt
@@ -92,30 +96,29 @@
 
   :config
   (defun keh/set-cc-buffer-locals ()
-    (setq-local fill-column 80)
-    (setq-local ff-ignore-include t))
+    (setq-local fill-column 80))
 
   :hook
   ((c-mode c++-mode) . keh/set-cc-buffer-locals)
   ;;((c-mode c++-mode) . c-toggle-auto-newline)
   )
 
-(use-package electric-pair
-  :ensure nil
-
-  :preface
-  ;; TODO: multiple inhibited chars
-  (defun keh/make-electric-pair-inhibit-predicate (char-to-skip)
-    (lambda (inserted-char)
-      (char-equal char-to-skip inserted-char)))
-
-  (defun keh/make-electric-pair-inhibit-hook (char-to-skip)
-    (setq-local electric-pair-inhibit-predicate
-                (keh/make-electric-pair-inhibit-predicate char-to-skip)))
-
-  :hook
-  ((org-mode) . (lambda () (keh/make-electric-pair-inhibit-hook ?<)))
-  ((text-mode prog-mode) . electric-pair-local-mode))
+;;(use-package electric-pair
+;;  :ensure nil
+;;
+;;  :preface
+;;  ;; TODO: multiple inhibited chars
+;;  (defun keh/make-electric-pair-inhibit-predicate (char-to-skip)
+;;    (lambda (inserted-char)
+;;      (char-equal char-to-skip inserted-char)))
+;;
+;;  (defun keh/make-electric-pair-inhibit-hook (char-to-skip)
+;;    (setq-local electric-pair-inhibit-predicate
+;;                (keh/make-electric-pair-inhibit-predicate char-to-skip)))
+;;
+;;  :hook
+;;  ((org-mode) . (lambda () (keh/make-electric-pair-inhibit-hook ?<)))
+;;  ((text-mode prog-mode) . electric-pair-local-mode))
 
 (use-package dired
   :ensure nil
@@ -126,7 +129,7 @@
 (use-package text-mode
   :ensure nil
   :hook
-  (text-mode . (lambda () (indent-tabs-mode -1)))
+  (text-mode . (lambda () (indent-tabs-mode t)))
 
   :bind
   ("C-S-v" . scroll-up-command)
@@ -137,12 +140,13 @@
   :ensure nil
   :bind
   (:map prog-mode-map
-        ("M-h" . (lambda () (interactive) (ff-find-other-file nil t)))
-        ("M-H" . ff-find-other-file-other-window))
+        (("M-h" . (lambda () (interactive) (ff-find-other-file nil t)))
+		 ;; TODO: call with ignore-include too
+        ("M-H" . ff-find-other-file-other-window)))
 
   :hook
   ;; TODO: find out what activates indent-tabs-mode and fix this properly
-  (prog-mode . (lambda () (indent-tabs-mode -1)))
+  (prog-mode . (lambda () (indent-tabs-mode t)))
 
   :config
   (keymap-set prog-mode-map "<remap> <fill-paragraph>" 'ignore)
@@ -389,9 +393,7 @@
   ("C-S-q" . keh/mark-word-backward)
   ("M-w" . keh/copy-region-or-line)
   ("C-w" . keh/kill-region-or-line)
-  ("C-c w" . keh/copy-word-at-point)
-  ("M-(" . keh/insert-single-parenthesis)
-  ("M-\"" . keh/insert-single-quote))
+  ("C-c w" . keh/copy-word-at-point))
 
 (use-package prog-utils
   :demand t
@@ -407,15 +409,16 @@
 
   :config
   (defun keh/add-other-file-hook ()
-    (add-hook 'ff-file-created-hook #'keh/initialize-other-file))
+    (add-hook 'ff-file-created-hook #'keh/initialize-header-or-implementation-file))
 
+  ;; TODO: use :custom here instead
   (setq keh/use-old-school-header-guards t
         keh/use-hpp-extension nil)
 
   :after cc-mode
   :bind
-  (:map c-mode-map
-        ("<f12>" . keh/insert-header-guard-or-include-directive))
+  (:map prog-mode-map
+        ("C-c h" . keh/initialize-header-or-implementation-file))
 
   :hook
   ((c-mode c++-mode) . keh/add-other-file-hook))
