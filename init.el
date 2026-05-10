@@ -244,7 +244,10 @@
 
   :config
   (fset #'jsonrpc--log-event #'ignore)
-  (add-to-list 'eglot-server-programs ''((c++-mode c-mode) "clangd"))
+  (add-to-list 'eglot-server-programs
+			   '((c++-mode c-mode)
+				 . ("clangd"
+					"--header-insertion=never")))
   (add-hook 'eglot-managed-mode-hook
             (lambda ()
               (eglot-inlay-hints-mode -1)
