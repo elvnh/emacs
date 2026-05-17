@@ -56,7 +56,6 @@
 
 ;; TODO: this doesn't work when on first line in buffer
 (defun keh/insert-header-guard-or-include-directive ()
-  (interactive)
   (let* ((file (buffer-file-name))
          (base (file-name-base file))
          (ext (file-name-extension file))
@@ -69,10 +68,11 @@
     (keh/insert-missing-header-guard-or-include-directive to-insert)
     to-insert))
 
-(defun keh/initialize-other-file ()
-  (unless (keh/buffer-blank-p)
-    (error "initialize-other-file called on non-blank buffer"))
-  (erase-buffer)
+(defun keh/initialize-header-or-implementation-file ()
+  (interactive)
+  ;; (unless (keh/buffer-blank-p)
+  ;;   (error "initialize-other-file called on non-blank buffer"))
+  ;; (erase-buffer)
   (let* ((inserted (keh/insert-header-guard-or-include-directive))
          (head-line-count (keh/count-lines-in-string (car inserted))))
     (goto-line (1+ head-line-count))))
