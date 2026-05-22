@@ -41,6 +41,7 @@
 (keymap-global-unset "C-v" t)
 (keymap-global-unset "M-v" t)
 (keymap-global-unset "M-)" t)
+(keymap-global-unset "M-k" t)
 
 ;; GUI
 (setopt
@@ -60,7 +61,7 @@
 
 ;; general
 (setopt
- delete-selection-mode t
+ ;;delete-selection-mode t
  enable-recursive-minibuffers t
  read-extended-command-predicate #'command-completion-default-include-p
  minibuffer-prompt-properties '(read-only t cursor-intangible t face minibuffer-prompt)
@@ -73,7 +74,7 @@
 ;; formatting
 (setopt
  tab-width 4
- fill-column 90 ;; TODO: make this lower when in prog-mode
+ fill-column 90
  )
 
 ;; packages
@@ -465,8 +466,6 @@
  ("C-c p" . previous-error)
  ("C-c g" . beginning-of-buffer)
  ("C-c G" . end-of-buffer))
-
-
 
 ;; TODO: Make ocaml integration work using only use-package on the packages
 ;; actually needed, not including the entire fil
