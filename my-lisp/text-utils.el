@@ -76,4 +76,14 @@ If region is active, kill it. Otherwise, kill the current line."
   (if-let ((word (word-at-point)))
       (kill-new word)))
 
+(defun keh/fill-region-with-width (width)
+  (interactive "P")
+  (unless width
+    (setq width (string-to-number
+                 (completing-read "Column width: " nil))))
+  (let ((original fill-column))
+    (setq fill-column width)
+    (fill-region (mark) (point))
+    (setq fill-column original)))
+
 (provide 'text-utils)
