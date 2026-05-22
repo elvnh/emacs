@@ -92,7 +92,8 @@
   :ensure nil
 
   :custom
-  (c-default-style "storm")
+  ;(c-default-style "storm")
+  (c-default-style "elvnh")
 
   :config
   (defun keh/set-cc-buffer-locals ()
@@ -129,7 +130,7 @@
 (use-package text-mode
   :ensure nil
   :hook
-  (text-mode . (lambda () (indent-tabs-mode t)))
+  (text-mode . (lambda () (indent-tabs-mode -1)))
 
   :bind
   ("C-S-v" . scroll-up-command)
@@ -146,7 +147,7 @@
 
   :hook
   ;; TODO: find out what activates indent-tabs-mode and fix this properly
-  (prog-mode . (lambda () (indent-tabs-mode t)))
+  (prog-mode . (lambda () (indent-tabs-mode -1)))
 
   :config
   (keymap-set prog-mode-map "<remap> <fill-paragraph>" 'ignore)
@@ -247,7 +248,8 @@
   (add-to-list 'eglot-server-programs
 			   '((c++-mode c-mode)
 				 . ("clangd"
-					"--header-insertion=never")))
+					"--header-insertion=never"
+					"-j=8")))
   (add-hook 'eglot-managed-mode-hook
             (lambda ()
               (eglot-inlay-hints-mode -1)
@@ -255,16 +257,14 @@
   (add-to-list 'eglot-stay-out-of 'flymake))
 
 (use-package slime
-  :custom
-  (inferior-lisp-program "sbcl")
-
   :bind
   (:map slime-mode-indirect-map
         ("C-c f" . slime-compile-defun))
 
   :config
   (keymap-unset slime-mode-indirect-map "M-p" t)
-  (keymap-unset slime-mode-indirect-map "M-n" t))
+  (keymap-unset slime-mode-indirect-map "M-n" t)
+  (setq inferior-lisp-program "sbcl"))
 
 (use-package yasnippet
   :init
@@ -462,5 +462,20 @@
  ("C-c p" . previous-error)
  ("C-c g" . beginning-of-buffer)
  ("C-c G" . end-of-buffer))
+
+
+
+;; TODO: Make ocaml integration work using only use-package on the packages
+;; actually needed, not including the entire fil
+(use-package opam-user-setup
+  :demand t
+  :ensure nil)
+
+(use-package utop
+  :demand t
+  :ensure nil
+  :after opam-user-setup
+  :config
+  (keymap-unset utop-minor-mode-map "C-x C-r"))
 
 (load-theme 'runite t)
