@@ -396,7 +396,10 @@
   ("C-S-q" . keh/mark-word-backward)
   ("M-w" . keh/copy-region-or-line)
   ("C-w" . keh/kill-region-or-line)
-  ("C-c w" . keh/copy-word-at-point))
+  ("C-c w" . keh/copy-word-at-point)
+  ("C-q" . keh/select-current-word)
+  ("C-x C-u" . keh/upcase-word-or-region)
+  ("C-x C-l" . keh/downcase-word-or-region))
 
 (use-package prog-utils
   :demand t

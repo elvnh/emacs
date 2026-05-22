@@ -123,4 +123,31 @@ If no argument is provided, POS defaults to the current point."
                                                           (point-max)))
       t)))
 
+(defun keh/set-active-region (start end)
+  (set-mark start)
+  (goto-char end)
+  (activate-mark))
+
+(defun keh/get-word-boundaries (&optional at)
+  (setq at (or at (point)))
+
+  (if (or (< at (point-min))
+          (> at (point-max)))
+      (error "Point is outside buffer bounds."))
+  (save-mark-and-excursion
+    (goto-char (1+ at))
+    (let ((begin-word (re-search-backward "\\<" nil t))
+           (end-word (re-search-forward "\\>" nil t))
+          )
+      (list (or begin-word at)
+            (or end-word at)))))
+
+(defun keh/act-on-region (func &optional start end)
+  (save-mark-and-excursion
+    (setq start (or start (mark)))
+    (setq end (or end (point)))
+
+    (keh/set-active-region start end)
+    (funcall func start end)))
+
 (provide 'helpers)
