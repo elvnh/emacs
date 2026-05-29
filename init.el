@@ -473,6 +473,12 @@
   :demand t
   :ensure nil)
 
+(use-package tuareg
+  :demand t
+  :ensure nil
+  :after opam-user-setup
+  :bind ("C-c C-c" . keh/toggle-comment))
+
 (use-package utop
   :demand t
   :ensure nil
