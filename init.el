@@ -468,16 +468,15 @@
  ("C-c G" . end-of-buffer))
 
 ;; TODO: Make ocaml integration work using only use-package on the packages
-;; actually needed, not including the entire fil
+;; actually needed, not including the entire file
 (use-package opam-user-setup
   :demand t
   :ensure nil)
 
 (use-package tuareg
-  :demand t
-  :ensure nil
   :after opam-user-setup
-  :bind ("C-c C-c" . keh/toggle-comment))
+  :config
+  (keymap-unset tuareg-mode-map "C-c C-c" t))
 
 (use-package utop
   :demand t
@@ -485,5 +484,7 @@
   :after opam-user-setup
   :config
   (keymap-unset utop-minor-mode-map "C-x C-r"))
+
+(use-package dune)
 
 (load-theme 'runite t)
