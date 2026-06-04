@@ -476,7 +476,8 @@
 (use-package tuareg
   :after opam-user-setup
   :config
-  (keymap-unset tuareg-mode-map "C-c C-c" t))
+  (keymap-unset tuareg-mode-map "C-c C-c" t)
+  (keymap-unset tuareg-mode-map "C-c C-w" t))
 
 (use-package utop
   :demand t
@@ -484,6 +485,11 @@
   :after opam-user-setup
   :config
   (keymap-unset utop-minor-mode-map "C-x C-r"))
+
+(use-package make-mode
+  :ensure nil
+  :hook
+  ((makefile-mode) . (lambda () (indent-tabs-mode t))))
 
 (use-package dune)
 
