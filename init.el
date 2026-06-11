@@ -105,6 +105,11 @@
   ;;((c-mode c++-mode) . c-toggle-auto-newline)
   )
 
+(use-package tex-mode
+  :ensure nil
+  :config
+  (keymap-unset latex-mode-map "C-c C-c" t))
+
 ;;(use-package electric-pair
 ;;  :ensure nil
 ;;
