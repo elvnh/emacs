@@ -21,11 +21,11 @@
   (interactive
    (list
     (read-shell-command "Command: " keh/run-command-last-command-string)))
-
-    (setq buf (keh/run-command--create-buffer command))
+  (let ((buf (keh/run-command--create-buffer command)))
     (async-shell-command command buf buf)
     (setq keh/run-command-last-command-string command)
-    (setq keh/run-command-last-directory default-directory))
+    (setq keh/run-command-last-directory default-directory)))
+
 
 (defun keh/run-command-in-project (&optional command)
   (interactive)
