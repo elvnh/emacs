@@ -449,6 +449,17 @@
   :demand t
   :ensure nil)
 
+(use-package run-command
+  :demand t
+  :ensure nil
+
+  :bind
+  ("C-x w e" . keh/run-command)
+  ("C-x w w" . keh/run-command-rerun)
+  ("C-x w t" . keh/run-command-toggle-no-display)
+  (:map project-prefix-map
+        ("w e" . keh/run-command-in-project))) ;; TODO: should this be here or in use-package project?
+
 (use-package devtheme
   :demand t
   :ensure nil)
