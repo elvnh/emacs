@@ -1,7 +1,13 @@
 ;;; run-project.el --- Running commands  -*- lexical-binding: t -*-
 
+;; TODO:
+;; - Rerun command
+;; - Make buffer readonly
+;; - Rename file to run-command
+
 ;;;###autoload
-(defvar keh/run-command-last)
+(defvar keh/run-command-last-command-string nil)
+(defvar keh/run-command-last-directory nil)
 
 (defun keh/run-command--create-buffer (command)
   (let ((buf-name (format "*%s -- %s output*" default-directory command)))
@@ -14,15 +20,25 @@
 (defun keh/run-command (&optional command)
   (interactive
    (list
-    (read-shell-command "Command: " keh/run-command-last)))
+    (read-shell-command "Command: " keh/run-command-last-command-string)))
 
     (setq buf (keh/run-command--create-buffer command))
     (async-shell-command command buf buf)
-    (setq keh/run-command-last command))
+    (setq keh/run-command-last-command-string command)
+    (setq keh/run-command-last-directory default-directory))
 
 (defun keh/run-command-in-project (&optional command)
   (interactive)
   (let ((old-dir default-directory))
     (setq default-directory (project-root (project-current)))
     (call-interactively #'keh/run-command command)
-    (setq default-directory old-dir))
+    (setq default-directory old-dir)))
+
+(defun keh/run-command-rerun ()
+  (interactive)
+  (let ((old-dir default-directory))
+    (setq default-directory keh/run-command-last-directory)
+    (keh/run-command keh/run-command-last-command-string)
+    (setq default-directory old-dir)))
+
+(provide 'run-project)
