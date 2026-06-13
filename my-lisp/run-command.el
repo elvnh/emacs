@@ -1,9 +1,5 @@
 ;;; run-command.el --- Running async commands  -*- lexical-binding: t -*-
 
-;; TODO:
-;; - Rename file to run-command
-
-
 (defvar keh/run-command-no-display nil
   "Controls whether to automatically open the buffer to which `keh/run-command' output is written.")
 
@@ -16,7 +12,8 @@
 (defun keh/run-command-toggle-no-display ()
   "Toggle the value of `keh/run-command-no-display'."
   (interactive)
-  (setq keh/run-command-no-display (not keh/run-command-no-display)))
+  (setq keh/run-command-no-display (not keh/run-command-no-display))
+  (prin1 keh/run-command-no-display))
 
 (defun keh/run-command--output-name (dir command)
   (format "*%s -- %s output*" dir command))
