@@ -3,12 +3,18 @@
 ;; TODO:
 ;; - Rename file to run-command
 
-(defvar keh/run-command-last-command-string nil)
-(defvar keh/run-command-last-directory nil)
-(defvar keh/run-command-no-display nil)
-(defvar keh/run-command-no-save nil)
+
+(defvar keh/run-command-no-display nil
+  "Controls whether to automatically open the buffer to which `keh/run-command' output is written.")
+
+(defvar keh/run-command-no-save nil
+  "Controls whether to prompt the user to save before running `keh/run-command'.")
+
+(defvar keh/run-command--last-command-string nil)
+(defvar keh/run-command--last-directory nil)
 
 (defun keh/run-command-toggle-no-display ()
+  "Toggle the value of `keh/run-command-no-display'."
   (interactive)
   (setq keh/run-command-no-display (not keh/run-command-no-display)))
 
@@ -24,9 +30,20 @@
     (get-buffer-create buf-name)))
 
 (defun keh/run-command (&optional command)
+  "Run COMMAND as an async shell command.
+
+If called interactively, will prompt the user for a command. The contents
+of the prompt will default to the last command that was ran.
+
+The working directory for the command is `default-directory'.
+
+Output will be displayed in a buffer. If `keh/run-command-no-display' is non-nil, this buffer
+will automatically be made active.
+
+If `keh/run-command-no-save' is non-nil, first prompt the user to save open buffers."
   (interactive
    (list
-    (read-shell-command "Command: " keh/run-command-last-command-string)))
+    (read-shell-command "Command: " keh/run-command--last-command-string)))
 
   (unless keh/run-command-no-save
     (save-some-buffers))
@@ -34,10 +51,11 @@
     (async-shell-command command buf buf)
     (when keh/run-command-no-display
       (quit-window nil (get-buffer-window buf)))
-    (setq keh/run-command-last-command-string command)
-    (setq keh/run-command-last-directory default-directory)))
+    (setq keh/run-command--last-command-string command)
+    (setq keh/run-command--last-directory default-directory)))
 
 (defun keh/run-command-in-project (&optional command)
+  "Run `keh/run-command' in the project root."
   (interactive)
   (let ((old-dir default-directory))
     (setq default-directory (project-root (project-current)))
@@ -45,10 +63,11 @@
     (setq default-directory old-dir)))
 
 (defun keh/run-command-rerun ()
+  "Rerun the last command that was ran with `keh/run-command' or any variant thereof."
   (interactive)
   (let ((old-dir default-directory))
-    (setq default-directory keh/run-command-last-directory)
-    (keh/run-command keh/run-command-last-command-string)
+    (setq default-directory keh/run-command--last-directory)
+    (keh/run-command keh/run-command--last-command-string)
     (setq default-directory old-dir)))
 
 (provide 'run-command)
