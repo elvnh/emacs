@@ -1,4 +1,4 @@
-;;; run-project.el --- Running commands  -*- lexical-binding: t -*-
+;;; run-command.el --- Running async commands  -*- lexical-binding: t -*-
 
 ;; TODO:
 ;; - Rename file to run-command
@@ -11,8 +11,11 @@
   (interactive)
   (setq keh/run-command-no-display (not keh/run-command-no-display)))
 
+(defun keh/run-command--output-name (dir command)
+  (format "*%s -- %s output*" dir command))
+
 (defun keh/run-command--create-buffer (command)
-  (let ((buf-name (format "*%s -- %s output*" default-directory command)))
+  (let ((buf-name (keh/run-command--output-name default-directory command)))
     (when (get-buffer buf-name)
       (with-current-buffer buf-name
         (setq-local kill-buffer-query-functions nil)
@@ -44,4 +47,4 @@
     (keh/run-command keh/run-command-last-command-string)
     (setq default-directory old-dir)))
 
-(provide 'run-project)
+(provide 'run-command)
