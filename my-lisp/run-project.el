@@ -1,13 +1,15 @@
 ;;; run-project.el --- Running commands  -*- lexical-binding: t -*-
 
 ;; TODO:
-;; - Rerun command
-;; - Make buffer readonly
 ;; - Rename file to run-command
 
-;;;###autoload
 (defvar keh/run-command-last-command-string nil)
 (defvar keh/run-command-last-directory nil)
+(defvar keh/run-command-no-display nil)
+
+(defun keh/run-command-toggle-no-display ()
+  (interactive)
+  (setq keh/run-command-no-display (not keh/run-command-no-display)))
 
 (defun keh/run-command--create-buffer (command)
   (let ((buf-name (format "*%s -- %s output*" default-directory command)))
@@ -23,9 +25,10 @@
     (read-shell-command "Command: " keh/run-command-last-command-string)))
   (let ((buf (keh/run-command--create-buffer command)))
     (async-shell-command command buf buf)
+    (when keh/run-command-no-display
+      (quit-window nil (get-buffer-window buf)))
     (setq keh/run-command-last-command-string command)
     (setq keh/run-command-last-directory default-directory)))
-
 
 (defun keh/run-command-in-project (&optional command)
   (interactive)
