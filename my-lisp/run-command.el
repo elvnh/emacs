@@ -9,23 +9,6 @@
 (defvar keh/run-command--last-command-string nil)
 (defvar keh/run-command--last-directory nil)
 
-(defun keh/run-command-toggle-no-display ()
-  "Toggle the value of `keh/run-command-no-display'."
-  (interactive)
-  (setq keh/run-command-no-display (not keh/run-command-no-display))
-  (prin1 keh/run-command-no-display))
-
-(defun keh/run-command--output-name (dir command)
-  (format "*%s -- %s output*" dir command))
-
-(defun keh/run-command--create-buffer (command)
-  (let ((buf-name (keh/run-command--output-name default-directory command)))
-    (when (get-buffer buf-name)
-      (with-current-buffer buf-name
-        (setq-local kill-buffer-query-functions nil)
-        (kill-buffer buf-name)))
-    (get-buffer-create buf-name)))
-
 (defun keh/run-command (&optional command)
   "Run COMMAND as an async shell command.
 
@@ -41,7 +24,6 @@ If `keh/run-command-no-save' is non-nil, first prompt the user to save open buff
   (interactive
    (list
     (read-shell-command "Command: " keh/run-command--last-command-string)))
-
   (unless keh/run-command-no-save
     (save-some-buffers))
   (let ((buf (keh/run-command--create-buffer command)))
@@ -66,5 +48,23 @@ If `keh/run-command-no-save' is non-nil, first prompt the user to save open buff
     (setq default-directory keh/run-command--last-directory)
     (keh/run-command keh/run-command--last-command-string)
     (setq default-directory old-dir)))
+
+
+(defun keh/run-command-toggle-no-display ()
+  "Toggle the value of `keh/run-command-no-display'."
+  (interactive)
+  (setq keh/run-command-no-display (not keh/run-command-no-display))
+  (prin1 keh/run-command-no-display))
+
+(defun keh/run-command--output-name (dir command)
+  (format "*%s -- %s output*" dir command))
+
+(defun keh/run-command--create-buffer (command)
+  (let ((buf-name (keh/run-command--output-name default-directory command)))
+    (when (get-buffer buf-name)
+      (with-current-buffer buf-name
+        (setq-local kill-buffer-query-functions nil)
+        (kill-buffer buf-name)))
+    (get-buffer-create buf-name)))
 
 (provide 'run-command)
