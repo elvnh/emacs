@@ -6,6 +6,7 @@
 (defvar keh/run-command-last-command-string nil)
 (defvar keh/run-command-last-directory nil)
 (defvar keh/run-command-no-display nil)
+(defvar keh/run-command-no-save nil)
 
 (defun keh/run-command-toggle-no-display ()
   (interactive)
@@ -26,7 +27,9 @@
   (interactive
    (list
     (read-shell-command "Command: " keh/run-command-last-command-string)))
-  (save-some-buffers)
+
+  (unless keh/run-command-no-save
+    (save-some-buffers))
   (let ((buf (keh/run-command--create-buffer command)))
     (async-shell-command command buf buf)
     (when keh/run-command-no-display
