@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: ASSERT0
+# key: as0
+# --
+ASSERT(0);$0
