@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: ASSERT
+# key: as
+# --
+ASSERT(${1:e});$0

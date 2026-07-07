@@ -488,6 +488,7 @@
  ("M-p" . backward-paragraph)
  ("M-n" . forward-paragraph)
  ("C-q" . mark-word)
+ ("C-c k" . compile)
  ("C-c c" . recompile)
  ("C-c n" . next-error)
  ("C-c p" . previous-error)
