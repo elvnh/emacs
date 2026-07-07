@@ -99,10 +99,12 @@
   :config
   (defun keh/set-cc-buffer-locals ()
     (setq-local fill-column 80))
+  (keymap-set c-mode-map "<remap> <c-fill-paragraph>" 'ignore)
 
   :hook
   ((c-mode c++-mode) . keh/set-cc-buffer-locals)
   ;;((c-mode c++-mode) . c-toggle-auto-newline)
+
   )
 
 (use-package tex-mode
@@ -143,21 +145,30 @@
   ("C-S-M-v" . scroll-down-command)
   ("C-c C-w" . subword-mode))
 
-(use-package prog
+(use-package prog-mode
   :ensure nil
-  :bind
-  (:map prog-mode-map
-        (("M-h" . (lambda () (interactive) (ff-find-other-file nil t)))
-		 ;; TODO: call with ignore-include too
-        ("M-H" . ff-find-other-file-other-window)))
-
   :hook
   ;; TODO: find out what activates indent-tabs-mode and fix this properly
   (prog-mode . (lambda () (indent-tabs-mode -1)))
 
   :config
   (keymap-set prog-mode-map "<remap> <fill-paragraph>" 'ignore)
-  (keymap-set c-mode-map "<remap> <c-fill-paragraph>" 'ignore))
+  )
+
+(use-package find-file
+  :ensure nil
+  :config
+  (push "../include" cc-search-directories)
+  (push "../src" cc-search-directories)
+  (push "../include/linux" cc-search-directories)
+  (push "../src/linux" cc-search-directories)
+  (push "../../include" cc-search-directories)
+
+  :bind
+  (:map prog-mode-map
+        (("M-h" . (lambda () (interactive) (ff-find-other-file nil t)))
+		 ;; TODO: call with ignore-include too
+         ("M-H" . ff-find-other-file-other-window))))
 
 (use-package recentf
   :ensure nil
