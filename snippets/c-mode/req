@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: REQUIRE
+# key: req
+# --
+REQUIRE(${1:name});

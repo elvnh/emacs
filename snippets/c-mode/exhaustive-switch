@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: exhaustive-switch
+# key: exh
+# --
+BEGIN_EXHAUSTIVE_SWITCH;
+switch (${1:value}) {
+       case ${2:c}: {
+
+       } break;
+       $0
+       INVALID_DEFAULT_CASE;
+}
+END_EXHAUSTIVE_SWITCH;

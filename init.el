@@ -435,7 +435,7 @@
     (add-hook 'ff-file-created-hook #'keh/initialize-header-or-implementation-file))
 
   ;; TODO: use :custom here instead
-  (setq keh/use-old-school-header-guards t
+  (setq keh/use-old-school-header-guards nil
         keh/use-hpp-extension nil)
 
   :after cc-mode
