@@ -98,7 +98,7 @@
 
   :config
   (defun keh/set-cc-buffer-locals ()
-    (setq-local fill-column 90))
+    (setq-local fill-column 100))
   ;;(keymap-set c-mode-map "<remap> <c-fill-paragraph>" 'ignore)
 
   :hook
