@@ -37,6 +37,7 @@
   (put 'suspend-frame 'disabled t)
   (keymap-global-unset "C-z" t)
   (keymap-global-unset "C-x C-c" t))
+
 (keymap-global-unset "C-h h" t)
 (keymap-global-unset "C-v" t)
 (keymap-global-unset "M-v" t)
@@ -55,7 +56,7 @@
  global-hl-line-mode t
  global-display-line-numbers-mode t)
 
-(set-frame-font "Iosevka 12")
+(set-frame-font "Iosevka NFM 10")
 (split-window-horizontally)
 (toggle-frame-maximized)
 
@@ -224,64 +225,64 @@
    consult-recent-file :preview-key "M-."))
 
 (use-package marginalia
-  :bind
-  (:map minibuffer-local-map
-        ("M-A" . marginalia-cycle))
-  :init
-  (marginalia-mode))
+ :bind
+ (:map minibuffer-local-map
+       ("M-A" . marginalia-cycle))
+ :init
+ (marginalia-mode))
 
 (use-package corfu
-  :custom
-  (corfu-auto t)
+ :custom
+ (corfu-auto t)
 
-  :init
-  (global-corfu-mode))
+ :init
+ (global-corfu-mode))
 
 (use-package magit
-  :config
-  (defun keh/commit-setup ()
-    (auto-fill-mode 1)
-    (setq-local fill-column 80))
+ :config
+ (defun keh/commit-setup ()
+   (auto-fill-mode 1)
+   (setq-local fill-column 80))
 
-  :hook
-  (git-commit-mode . keh/commit-setup))
+ :hook
+ (git-commit-mode . keh/commit-setup))
 
 (use-package autothemer)
 
-(use-package eglot
-  :ensure nil
+;;(use-package eglot
+;;  :ensure nil
+;;
+;;  :hook
+;;  ((c-mode c++-mode) . eglot-ensure)
+;;
+;;  :custom
+;;  (eglot-ignored-server-capabilities '(:documentHighlightProvider :documentOnTypeFormattingProvider))
+;;  (eglot-events-buffer-size 0)
+;;  (eglot-sync-connect nil)
+;;  (eglot-connect-timeout nil)
+;;
+;;  :config
+;;  (fset #'jsonrpc--log-event #'ignore)
+;;  (add-to-list 'eglot-server-programs
+;;			   '((c++-mode c-mode)
+;;				 . ("clangd"
+;;					"--header-insertion=never"
+;;					"-j=8")))
+;;  (add-hook 'eglot-managed-mode-hook
+;;            (lambda ()
+;;              (eglot-inlay-hints-mode -1)
+;;              (setq-local eldoc-echo-area-use-multiline-p nil)))
+;;  (add-to-list 'eglot-stay-out-of 'flymake))
 
-  :hook
-  ((c-mode c++-mode) . eglot-ensure)
-
-  :custom
-  (eglot-ignored-server-capabilities '(:documentHighlightProvider :documentOnTypeFormattingProvider))
-  (eglot-events-buffer-size 0)
-  (eglot-sync-connect nil)
-  (eglot-connect-timeout nil)
-
-  :config
-  (fset #'jsonrpc--log-event #'ignore)
-  (add-to-list 'eglot-server-programs
-			   '((c++-mode c-mode)
-				 . ("clangd"
-					"--header-insertion=never"
-					"-j=8")))
-  (add-hook 'eglot-managed-mode-hook
-            (lambda ()
-              (eglot-inlay-hints-mode -1)
-              (setq-local eldoc-echo-area-use-multiline-p nil)))
-  (add-to-list 'eglot-stay-out-of 'flymake))
-
-(use-package slime
-  :bind
-  (:map slime-mode-indirect-map
-        ("C-c f" . slime-compile-defun))
-
-  :config
-  (keymap-unset slime-mode-indirect-map "M-p" t)
-  (keymap-unset slime-mode-indirect-map "M-n" t)
-  (setq inferior-lisp-program "sbcl"))
+;;(use-package slime
+;;  :bind
+;;  (:map slime-mode-indirect-map
+;;        ("C-c f" . slime-compile-defun))
+;;
+;;  :config
+;;  (keymap-unset slime-mode-indirect-map "M-p" t)
+;;  (keymap-unset slime-mode-indirect-map "M-n" t)
+;;  (setq inferior-lisp-program "sbcl"))
 
 (use-package yasnippet
   :init
@@ -355,19 +356,19 @@
   :config
   (clean-kill-ring-mode))
 
-(use-package rainbow-mode)
+;;(use-package rainbow-mode)
 
 (use-package hl-todo
-  :init
-  (global-hl-todo-mode)
+ :init
+ (global-hl-todo-mode)
 
-  :config
-  (defun keh/hl-todo-use-face-color-for-keyword (kw face)
-    (setcdr (assoc kw hl-todo-keyword-faces) (face-attribute face :foreground)))
+ :config
+ (defun keh/hl-todo-use-face-color-for-keyword (kw face)
+   (setcdr (assoc kw hl-todo-keyword-faces) (face-attribute face :foreground)))
 
-  ;; TODO: make the face used vary per theme?
-  (keh/hl-todo-use-face-color-for-keyword "TODO" 'ansi-color-bright-red)
-  (keh/hl-todo-use-face-color-for-keyword "NOTE" 'ansi-color-bright-green))
+ ;; TODO: make the face used vary per theme?
+ (keh/hl-todo-use-face-color-for-keyword "TODO" 'ansi-color-bright-red)
+ (keh/hl-todo-use-face-color-for-keyword "NOTE" 'ansi-color-bright-green))
 
 (use-package project
   :ensure nil
@@ -497,28 +498,28 @@
 
 ;; TODO: Make ocaml integration work using only use-package on the packages
 ;; actually needed, not including the entire file
-(use-package opam-user-setup
-  :demand t
-  :ensure nil)
+;;(use-package opam-user-setup
+;;  :demand t
+;;  :ensure nil)
+;;
+;;(use-package tuareg
+;;  :after opam-user-setup
+;;  :config
+;;  (keymap-unset tuareg-mode-map "C-c C-c" t)
+;;  (keymap-unset tuareg-mode-map "C-c C-w" t))
 
-(use-package tuareg
-  :after opam-user-setup
-  :config
-  (keymap-unset tuareg-mode-map "C-c C-c" t)
-  (keymap-unset tuareg-mode-map "C-c C-w" t))
-
-(use-package utop
-  :demand t
-  :ensure nil
-  :after opam-user-setup
-  :config
-  (keymap-unset utop-minor-mode-map "C-x C-r"))
+;;(use-package utop
+;;  :demand t
+;;  :ensure nil
+;;  :after opam-user-setup
+;;  :config
+;;  (keymap-unset utop-minor-mode-map "C-x C-r"))
 
 (use-package make-mode
   :ensure nil
   :hook
   ((makefile-mode) . (lambda () (indent-tabs-mode t))))
 
-(use-package dune)
+;;(use-package dune)
 
 (load-theme 'runite t)
