@@ -480,7 +480,7 @@
  ("M-u" . undo)
  ("C-x k" . kill-current-buffer)
  ("C-x f" . find-file-other-window)
- ("C-M-f" . keh/same-file-other-window)
+ ("C-x x o" . keh/same-file-other-window)
  ("M-o" . other-window)
  ("C-x C-p" . previous-buffer)
  ("C-x C-n" . next-buffer)
