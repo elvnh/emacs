@@ -477,23 +477,24 @@
 
 ;; keybindings
 (bind-keys
- ("M-u" . undo)
- ("C-x k" . kill-current-buffer)
- ("C-x f" . find-file-other-window)
+ ("M-u"     . undo)
+ ("C-x k"   . kill-current-buffer)
+ ("C-x f"   . find-file-other-window)
  ("C-x x o" . keh/same-file-other-window)
- ("M-o" . other-window)
+ ("M-o"     . other-window)
  ("C-x C-p" . previous-buffer)
  ("C-x C-n" . next-buffer)
- ("C-x j" . mark-paragraph)
- ("M-p" . backward-paragraph)
- ("M-n" . forward-paragraph)
- ("C-q" . mark-word)
- ("C-c k" . compile)
- ("C-c c" . recompile)
- ("C-c n" . next-error)
- ("C-c p" . previous-error)
- ("C-c g" . beginning-of-buffer)
- ("C-c G" . end-of-buffer))
+ ("C-x j"   . mark-paragraph)
+ ("M-p"     . backward-paragraph)
+ ("M-n"     . forward-paragraph)
+ ("C-q"     . mark-word)
+ ("C-M-m"   . mark-sexp)
+ ("C-c k"   . compile)
+ ("C-c c"   . recompile)
+ ("C-c n"   . next-error)
+ ("C-c p"   . previous-error)
+ ("C-c g"   . beginning-of-buffer)
+ ("C-c G"   . end-of-buffer))
 
 ;; TODO: Make ocaml integration work using only use-package on the packages
 ;; actually needed, not including the entire file
